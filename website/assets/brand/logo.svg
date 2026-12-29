@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="160 110 704 660">
+  <g>
+    <path d="M 360 438 C 286 418 234 362 232 282 C 231 250 238 222 252 200 C 304 228 352 274 386 334" fill="none" stroke="#D27352" stroke-width="42" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M 664 438 C 738 418 790 362 792 282 C 793 250 786 222 772 200 C 720 228 672 274 638 334" fill="none" stroke="#D27352" stroke-width="42" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="252" cy="200" r="23" fill="#C99B52" stroke="#FAF6EE" stroke-width="9"/>
+    <circle cx="772" cy="200" r="23" fill="#C99B52" stroke="#FAF6EE" stroke-width="9"/>
+    <path d="M 378 392 C 352 458 348 524 380 586 C 414 652 462 700 512 726 C 562 700 610 652 644 586 C 676 524 672 458 646 392" fill="none" stroke="#23211E" stroke-width="44" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M 372 404 C 344 394 322 374 310 350" fill="none" stroke="#23211E" stroke-width="34" stroke-linecap="round" opacity="0.92"/>
+    <path d="M 652 404 C 680 394 702 374 714 350" fill="none" stroke="#23211E" stroke-width="34" stroke-linecap="round" opacity="0.92"/>
+    <path d="M 446 628 L 446 598 C 446 558 472 532 512 532 C 552 532 578 558 578 598 L 578 628" fill="none" stroke="#23211E" stroke-width="40" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M 512 440 L 424 512" fill="none" stroke="#B78743" stroke-width="18" stroke-linecap="round" opacity="0.9"/>
+    <path d="M 512 440 L 600 512" fill="none" stroke="#B78743" stroke-width="18" stroke-linecap="round" opacity="0.9"/>
+    <path d="M 512 440 L 512 548" fill="none" stroke="#B78743" stroke-width="18" stroke-linecap="round" opacity="0.9"/>
+    <circle cx="420" cy="516" r="31" fill="#C99B52" stroke="#FAF6EE" stroke-width="8"/>
+    <circle cx="420" cy="516" r="11" fill="#23211E"/>
+    <circle cx="604" cy="516" r="31" fill="#C99B52" stroke="#FAF6EE" stroke-width="8"/>
+    <circle cx="604" cy="516" r="11" fill="#23211E"/>
+    <circle cx="512" cy="432" r="44" fill="#23211E" stroke="#FAF6EE" stroke-width="10"/>
+    <circle cx="512" cy="432" r="16" fill="#D27352"/>
+    <circle cx="512" cy="432" r="7" fill="#FAF6EE"/>
+    <circle cx="486" cy="646" r="10" fill="#23211E"/>
+    <circle cx="538" cy="646" r="10" fill="#23211E"/>
+  </g>
+</svg>

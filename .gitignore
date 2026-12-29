@@ -66,3 +66,29 @@ vcpkg_installed/
 # test output & cache
 Testing/
 .cache/
+
+# --- Swift Package Manager / Xcode ---
+.build/
+.swiftpm/
+DerivedData/
+*.xcuserstate
+
+# --- macOS ---
+.DS_Store
+
+# --- Release outputs ---
+dist/
+
+# --- Local secrets & deployment config (NEVER commit) ---
+website/api/config.php
+website/api/config.local.php
+.env
+.env.*
+!.env.example
+secrets.env
+secrets.*
+!secrets.example
+deploy.local.sh
+.deploy/
+*.pem
+*.key

@@ -1,0 +1,102 @@
+name: Release & OTA
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  release:
+    name: Build, sign, package & publish
+    runs-on: macos-15-intel
+    env:
+      JN_UNIVERSAL: '1'
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+
+      - name: Toolchain
+        run: |
+          swift --version
+          uname -m
+
+      - name: Build & self test
+        run: |
+          swift build
+          swift run JNSelfTest
+
+      - name: Package app, source backup & OTA manifest
+        run: ./scripts/package_app.sh
+
+      - name: Verify release artifacts
+        run: |
+          python3 - <<'PY'
+          import glob, json, os
+          version = open('dist/version.txt', encoding='utf-8').read().strip()
+          manifest = json.load(open('dist/ota.json', encoding='utf-8'))
+          assert manifest['version'] == version, manifest
+          assert manifest['zip']['url'].endswith('JN-Router-%s.zip' % version)
+          assert manifest['dmg']['url'].endswith('JN-Router-%s.dmg' % version)
+          for key in ('zip', 'dmg'):
+              path = os.path.join('dist', os.path.basename(manifest[key]['url']))
+              assert os.path.isfile(path), path
+              assert os.path.getsize(path) == manifest[key]['size'], key
+              assert len(manifest[key]['sha256']) == 64, key
+          source = glob.glob('dist/JN-Router-%s-source.*' % version)
+          assert any(name.endswith('.tar.gz') for name in source), 'missing source backup'
+          print('Verified OTA manifest and artifacts for JN-Router', version)
+          PY
+
+      - name: Read release metadata
+        id: meta
+        run: |
+          VERSION="$(cat dist/version.txt)"
+          echo "version=${VERSION}" >> "$GITHUB_OUTPUT"
+          echo "tag=v${VERSION}" >> "$GITHUB_OUTPUT"
+
+      - name: Ensure tag exists
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          TAG="${{ steps.meta.outputs.tag }}"
+          if ! git rev-parse "$TAG" >/dev/null 2>&1; then
+            git tag "$TAG" "$GITHUB_SHA"
+            git push origin "$TAG"
+          fi
+
+      - name: Publish GitHub Release (also pushes OTA)
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ steps.meta.outputs.tag }}
+          VERSION: ${{ steps.meta.outputs.version }}
+        run: |
+          set -euo pipefail
+          NOTES="dist/release-body.md"
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release edit "$TAG" --title "JN-Router $VERSION" --notes-file "$NOTES" --latest
+          else
+            gh release create "$TAG" --title "JN-Router $VERSION" --notes-file "$NOTES" --latest
+          fi
+          FILES=(
+            "dist/JN-Router-${VERSION}.zip"
+            "dist/JN-Router-${VERSION}.zip.sha256"
+            "dist/JN-Router-${VERSION}.dmg"
+            "dist/JN-Router-${VERSION}.dmg.sha256"
+            "dist/ota.json"
+            "dist/checksums.txt"
+          )
+          for extra in dist/JN-Router-"${VERSION}"-source.*; do
+            if [ -e "$extra" ]; then FILES+=("$extra"); fi
+          done
+          gh release upload "$TAG" "${FILES[@]}" --clobber
+          echo "Published $TAG with ${#FILES[@]} assets (including ota.json and source backup)."
