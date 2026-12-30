@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title data-i18n="cb.title">Completing sign-in — JN-Router</title>
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#FAF9F5">
+  <link rel="icon" type="image/svg+xml" href="assets/brand/logo.svg">
+  <script>
+  (function(){try{var s=localStorage.getItem('jn_locale');if(!s)return;var m=String(s).toLowerCase();var map={'zh-cn':'zh-CN','zh':'zh-CN','zh-tw':'zh-TW','zh-hant':'zh-TW','ja':'ja','ko':'ko','es':'es','fr':'fr','de':'de','pt':'pt','ru':'ru','ar':'ar','it':'it','en':'en'};var code=map[m];if(!code){var p=m.split('-')[0];if(p==='zh'){code=(m.indexOf('tw')>-1||m.indexOf('hant')>-1)?'zh-TW':'zh-CN';}else{code=map[p]||null;}}if(code){document.documentElement.lang=code;document.documentElement.dir=code==='ar'?'rtl':'ltr';}}catch(e){}})();
+  </script>
+  <link rel="stylesheet" href="assets/css/site.css">
+  <script src="assets/js/i18n.js" defer></script>
+  <script src="assets/js/site.js" defer></script>
+  <script src="assets/js/auth.js" defer></script>
+</head>
+<body>
+  <main id="main" class="auth-main">
+    <div class="auth-card reveal in" style="text-align:center;">
+      <img class="auth-logo" src="assets/brand/logo.svg" alt="" width="55" height="55">
+      <div class="spinner" aria-hidden="true"></div>
+      <h1 data-i18n="cb.title">Completing sign-in</h1>
+      <p class="auth-lead" data-i18n="cb.note">Verifying your JN ID authorization…</p>
+      <p class="form-msg" id="cb-msg" role="status"></p>
+    </div>
+  </main>
+</body>
+</html>

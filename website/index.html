@@ -1,402 +1,319 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>JN-Router — 本地 AI 网关路由器 for macOS</title>
-  <meta name="description" content="JN-Router 是一款为 macOS 打造的本地 AI 网关。统一接入 OpenAI、Anthropic、Google Gemini 与 DeepSeek，在请求离开你的 Mac 之前完成隐私检测、脱敏与模型路由。">
-  <meta name="theme-color" content="#FAF9F6">
+  <title data-i18n="meta.home.title">JN-Router — Local AI Gateway for macOS</title>
+  <meta name="description" data-i18n-content="meta.home.desc" content="JN-Router unifies OpenAI, Anthropic and Gemini protocols on your Mac, redacts sensitive content locally, routes models intelligently and upgrades itself automatically from GitHub.">
+  <meta name="theme-color" content="#FAF9F5">
   <link rel="canonical" href="https://router.jnqj.net/">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="JN-Router — 把每一次推理，交给正确的路径。">
-  <meta property="og:description" content="为 macOS 打造的本地 AI 网关：隐私脱敏、统一协议、模型路由与 GitHub OTA 自动升级。">
+  <meta property="og:title" data-i18n-content="meta.home.title" content="JN-Router — Local AI Gateway for macOS">
+  <meta property="og:description" data-i18n-content="meta.home.desc" content="JN-Router unifies OpenAI, Anthropic and Gemini protocols on your Mac, redacts sensitive content locally, routes models intelligently and upgrades itself automatically from GitHub.">
   <meta property="og:url" content="https://router.jnqj.net/">
   <meta property="og:image" content="https://router.jnqj.net/assets/brand/appicon-512.png">
   <link rel="icon" type="image/png" sizes="32x32" href="assets/brand/favicon-32.png">
+  <link rel="icon" type="image/svg+xml" href="assets/brand/logo.svg">
   <link rel="apple-touch-icon" href="assets/brand/apple-touch-icon.png">
+  <script>
+  (function(){try{var s=localStorage.getItem('jn_locale');if(!s)return;var m=String(s).toLowerCase();var map={'zh-cn':'zh-CN','zh':'zh-CN','zh-tw':'zh-TW','zh-hant':'zh-TW','ja':'ja','ko':'ko','es':'es','fr':'fr','de':'de','pt':'pt','ru':'ru','ar':'ar','it':'it','en':'en'};var code=map[m];if(!code){var p=m.split('-')[0];if(p==='zh'){code=(m.indexOf('tw')>-1||m.indexOf('hant')>-1)?'zh-TW':'zh-CN';}else{code=map[p]||null;}}if(code){document.documentElement.lang=code;document.documentElement.dir=code==='ar'?'rtl':'ltr';}}catch(e){}})();
+  </script>
   <link rel="stylesheet" href="assets/css/site.css">
+  <script src="assets/js/i18n.js" defer></script>
   <script src="assets/js/site.js" defer></script>
 </head>
 <body>
-  <a class="skip-link" href="#main">跳到主要内容</a>
+  <a class="skip-link" href="#main" data-i18n="nav.skip">Skip to main content</a>
 
   <header class="site-header">
     <div class="wrap nav">
-      <a class="brand" href="index.html" aria-label="JN-Router 首页">
-        <img src="assets/brand/logo.svg" alt="" width="32" height="32">
-        <span><span class="brand-name">JN-Router</span><span class="brand-sub">Local Gateway</span></span>
+      <a class="brand" href="index.html" data-i18n-aria="nav.home_aria" aria-label="JN-Router home">
+        <img src="assets/brand/logo.svg" alt="" width="34" height="34">
+        <span><span class="brand-name">JN-Router</span><span class="brand-sub" data-i18n="nav.brand_sub">Local AI Gateway</span></span>
       </a>
-      <nav class="nav-links" aria-label="主导航">
-        <a href="#features">功能特性</a>
-        <a href="#privacy">隐私网关</a>
-        <a href="#how">工作方式</a>
-        <a href="docs.html">文档</a>
-        <a href="download.html">下载</a>
+      <nav class="nav-links" id="site-nav" aria-label="Main">
+        <a href="index.html#features" data-i18n="nav.features">Features</a>
+        <a href="index.html#privacy" data-i18n="nav.privacy">Privacy gateway</a>
+        <a href="index.html#how" data-i18n="nav.how">How it works</a>
+        <a href="docs.html" data-i18n="nav.docs">Docs</a>
+        <a href="download.html" data-i18n="nav.download">Download</a>
       </nav>
       <div class="nav-actions">
-        <a class="btn btn-primary btn-sm" href="download.html">下载 macOS 版</a>
-        <button class="nav-toggle" type="button" aria-label="打开导航菜单" aria-expanded="false" aria-controls="site-nav">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        <span data-lang-switcher></span>
+        <a class="btn btn-primary btn-sm" id="nav-auth-link" href="login.html" data-i18n="nav.login">Sign in</a>
+        <button class="nav-toggle" type="button" data-i18n-aria="nav.menu" aria-label="Open navigation menu" aria-expanded="false" aria-controls="site-nav">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
         </button>
       </div>
     </div>
   </header>
 
   <main id="main">
-    <!-- ============================== Hero ============================== -->
+    <!-- ============================ HERO ============================ -->
     <section class="hero">
       <div class="wrap hero-grid">
-        <div class="hero-copy">
-          <span class="eyebrow accent">Local Privacy Gateway · macOS</span>
-          <h1>把每一次推理，<br><em>交给正确的路径。</em></h1>
-          <p class="lead">JN-Router 是一款安静运行在 Mac 上的本地 AI 网关。在请求离开你的电脑之前，先完成隐私检测、脱敏与模型路由，再把它们送往正确的上游。</p>
-          <div class="hero-actions">
-            <a class="btn btn-primary" href="download.html">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0 4-4m-4 4-4-4"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>
-              下载 macOS 版本
+        <div>
+          <p class="eyebrow" data-i18n="home.hero.eyebrow">Local AI gateway for macOS</p>
+          <h1 data-i18n-html="home.hero.title">Route every inference to <em class="gold-em">the right path</em>.</h1>
+          <p class="lead" data-i18n="home.hero.subtitle">JN-Router is a local AI gateway for macOS. It unifies OpenAI, Anthropic and Gemini protocols, and detects, redacts and routes sensitive content before any request leaves your Mac.</p>
+          <div class="hero-cta">
+            <a class="btn btn-primary btn-lg" href="download.html">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0l-4.5-4.5M12 15l4.5-4.5M4 19h16"/></svg>
+              <span data-i18n="cta.download">Download for macOS</span>
             </a>
-            <a class="btn btn-ghost" href="docs.html">阅读部署文档 <span aria-hidden="true">→</span></a>
+            <a class="btn btn-ghost btn-lg" href="docs.html" data-i18n="cta.docs">Read the docs</a>
           </div>
-          <div class="hero-meta">
-            <span>版本 <b data-release-version>v1.0.0</b></span>
-            <span>macOS 13.4 及以上</span>
-            <span>仅监听 127.0.0.1</span>
-            <span>登录后启用网关</span>
-          </div>
-        </div>
-
-        <div class="hero-stage">
-          <div class="window" aria-hidden="false">
-            <div class="window-bar">
-              <span class="window-dot r"></span><span class="window-dot y"></span><span class="window-dot g"></span>
-              <span class="window-title">JN-Router · 工作台</span>
+          <p class="hero-note" data-i18n="home.hero.note">macOS 13.4+ · Apple Silicon &amp; Intel · Apache-2.0 open source</p>
+          <div class="hero-stats">
+            <div class="stat">
+              <div class="value" data-i18n="home.stats.protocols.value">4</div>
+              <div class="label" data-i18n="home.stats.protocols.label">Unified AI protocols</div>
             </div>
-            <img src="assets/screenshots/overview.png" width="1260" height="820" alt="JN-Router 工作台界面：本地网关运行状态、今日统计与最近七天的请求柱状图" loading="eager">
+            <div class="stat">
+              <div class="value" data-i18n="home.stats.heartbeat.value">60s</div>
+              <div class="label" data-i18n="home.stats.heartbeat.label">OTA update heartbeat</div>
+            </div>
+            <div class="stat">
+              <div class="value" data-i18n="home.stats.privacy.value">6</div>
+              <div class="label" data-i18n="home.stats.privacy.label">Privacy detection classes</div>
+            </div>
+            <div class="stat">
+              <div class="value" data-i18n="home.stats.langs.value">12</div>
+              <div class="label" data-i18n="home.stats.langs.label">Interface languages</div>
+            </div>
           </div>
-          <div class="float-card one">
-            <span class="ico" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 5 6v6c0 4.2 2.9 7.6 7 9 4.1-1.4 7-4.8 7-9V6l-7-3Z"/><path d="m9 12 2.2 2.2L15.5 10"/></svg>
-            </span>
-            <span><strong>隐私脱敏已生效</strong><span>2 处敏感内容在发出前被替换</span></span>
-          </div>
-          <div class="float-card two">
-            <span class="ico" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h9a4 4 0 0 1 4 4v6"/><path d="m14 14 3 3 3-3"/><path d="M4 17h5"/></svg>
-            </span>
-            <span><strong>自动切换至备用线路</strong><span>主提供商超时 · 请求已无缝重试</span></span>
-          </div>
+        </div>
+        <div class="hero-art reveal" aria-hidden="true">
+          <svg viewBox="60 70 500 345" fill="none" xmlns="http://www.w3.org/2000/svg" role="img">
+            <!-- golden rectangle + φ spiral -->
+            <rect x="400" y="300" width="124" height="76.64" stroke="rgba(168,130,60,0.30)" stroke-width="0.9"/>
+            <line x1="476.64" y1="300" x2="476.64" y2="376.64" stroke="rgba(168,130,60,0.22)" stroke-width="0.8"/>
+            <line x1="476.64" y1="329.28" x2="524" y2="329.28" stroke="rgba(168,130,60,0.22)" stroke-width="0.8"/>
+            <path d="M 400 300 A 76.64 76.64 0 0 1 476.64 376.64 A 47.36 47.36 0 0 1 524 329.28 A 29.28 29.28 0 0 1 494.72 358.56 A 18.08 18.08 0 0 1 476.64 347.36" stroke="rgba(168,130,60,0.55)" stroke-width="1.1"/>
+            <!-- signal arcs -->
+            <path d="M 250 168 A 30 30 0 0 1 310 168" stroke="#C9A25F" stroke-width="1.5" opacity="0.9"/>
+            <path d="M 228 168 A 52 52 0 0 1 332 168" stroke="#C9A25F" stroke-width="1.25" opacity="0.6"/>
+            <path d="M 206 168 A 74 74 0 0 1 354 168" stroke="#C9A25F" stroke-width="1" opacity="0.35"/>
+            <!-- gateway arch (ink) -->
+            <path class="thread-draw" d="M 205 308 C 205 216 238 168 280 168 C 322 168 355 216 355 308" stroke="#211E1A" stroke-width="2.5" stroke-linecap="round"/>
+            <!-- inner dotted arch (gold) -->
+            <path d="M 226 308 C 226 230 251 192 280 192 C 309 192 334 230 334 308" stroke="rgba(168,130,60,0.55)" stroke-width="1.2" stroke-linecap="round" stroke-dasharray="0.5 6"/>
+            <!-- nodes -->
+            <circle class="node-pulse" cx="280" cy="138" r="5" fill="#C9A25F"/>
+            <circle cx="206" cy="168" r="2.6" fill="#A8823C" opacity="0.7"/>
+            <circle cx="354" cy="168" r="2.6" fill="#A8823C" opacity="0.7"/>
+            <!-- connectors to the network bus -->
+            <line x1="205" y1="308" x2="205" y2="396" stroke="rgba(168,130,60,0.45)" stroke-width="1"/>
+            <line x1="355" y1="308" x2="355" y2="396" stroke="rgba(168,130,60,0.45)" stroke-width="1"/>
+            <!-- network bus -->
+            <line class="thread-draw" x1="120" y1="396" x2="440" y2="396" stroke="rgba(33,30,26,0.35)" stroke-width="1"/>
+            <circle cx="120" cy="396" r="3.2" fill="#928B7E"/>
+            <circle cx="205" cy="396" r="4" fill="#C9A25F"/>
+            <circle cx="280" cy="396" r="4.6" fill="#211E1A"/>
+            <circle cx="355" cy="396" r="4" fill="#C9A25F"/>
+            <circle cx="440" cy="396" r="3.2" fill="#928B7E"/>
+          </svg>
+          <div class="caption"><span>φ 1.618</span><span>JN-ROUTER</span></div>
         </div>
       </div>
     </section>
 
-    <!-- ============================== Protocol strip ============================== -->
-    <div class="strip">
-      <div class="wrap strip-grid">
-        <div class="strip-item"><span class="label">OpenAI Chat</span><span class="desc">/v1/chat/completions · 通用入口</span></div>
-        <div class="strip-item"><span class="label">OpenAI Responses</span><span class="desc">/v1/responses · 原生透传</span></div>
-        <div class="strip-item"><span class="label">Anthropic Messages</span><span class="desc">/v1/messages · 工具调用</span></div>
-        <div class="strip-item"><span class="label">Google Gemini</span><span class="desc">generateContent · 流式输出</span></div>
-      </div>
-    </div>
-
-    <!-- ============================== Stats ============================== -->
-    <section class="section tight">
-      <div class="wrap">
-        <div class="stats reveal">
-          <div class="stat"><span class="num">4</span><span class="cap">协议入口统一接入，按需转换</span></div>
-          <div class="stat"><span class="num">6<em> 类</em></span><span class="cap">内置隐私检测，支持自定义正则</span></div>
-          <div class="stat"><span class="num">0</span><span class="cap">遥测上报，所有记录只留在本机</span></div>
-          <div class="stat"><span class="num">100<em>%</em></span><span class="cap">通过 GitHub Releases 推送 OTA 升级</span></div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ============================== Features ============================== -->
+    <!-- ============================ FEATURES ============================ -->
     <section class="section" id="features">
       <div class="wrap">
         <div class="section-head reveal">
-          <div>
-            <span class="eyebrow">Features</span>
-            <h2>网关该做的事，<em>一件不少。</em></h2>
-          </div>
-          <p class="side">不把复杂度丢给你。JN-Router 把协议转换、密钥替换、故障切换与隐私保护收进一个克制的原生界面里，让每个客户端都像在调用同一个模型。</p>
+          <p class="eyebrow" data-i18n="home.features.eyebrow">Features</p>
+          <h2 data-i18n="home.features.title">A quiet gateway between your agents and the model providers</h2>
+          <p class="lead" data-i18n="home.features.lead">Everything runs on your machine. No cloud relay, no telemetry — just careful engineering around every request.</p>
         </div>
-
-        <div class="features reveal">
-          <article class="feature">
-            <span class="no">01 — PRIVACY</span>
-            <h3>发出之前，先检查一遍</h3>
-            <p>密钥、私钥、邮箱、手机号、身份证号与自定义正则规则，在请求抵达上游之前完成扫描。支持提醒、拦截、脱敏三种处理方式。</p>
-            <div class="tags"><span class="tag">脱敏还原</span><span class="tag">域名白名单</span><span class="tag">流式还原</span></div>
+        <div class="grid-3">
+          <article class="card reveal">
+            <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.6-3 7.7-7 9.4C8 18.7 5 15.6 5 11V6l7-3z"/><path d="M9.2 11.8l2 2 3.6-3.8"/></svg></div>
+            <h3 data-i18n="home.features.f1.title">Local privacy gateway</h3>
+            <p data-i18n="home.features.f1.desc">Six detection classes — API keys, PEM secrets, email addresses, phone numbers, national IDs and custom regex — warn, block or redact locally before anything leaves your Mac.</p>
           </article>
-          <article class="feature">
-            <span class="no">02 — PROTOCOL</span>
-            <h3>一个入口，四种协议</h3>
-            <p>OpenAI Chat、OpenAI Responses、Anthropic Messages 与 Gemini 统一接入。支持跨协议请求与响应翻译，包括流式 SSE 与工具调用。</p>
-            <div class="tags"><span class="tag">SSE 流式转换</span><span class="tag">工具调用</span><span class="tag">多模态图片</span></div>
+          <article class="card reveal reveal-d1">
+            <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="2.4"/><path d="M12 9.6V4m0 14.4V12m-2.4-1.2L5 8m14 0l-4.6 2.8M9.6 13.2L5 16m14 0l-4.6-2.8"/></svg></div>
+            <h3 data-i18n="home.features.f2.title">Unified protocols</h3>
+            <p data-i18n="home.features.f2.desc">OpenAI Chat, OpenAI Responses, Anthropic Messages and Gemini — one local endpoint speaks all four, with request, response and streaming translation.</p>
           </article>
-          <article class="feature">
-            <span class="no">03 — ROUTING</span>
-            <h3>模型重定向与优先级</h3>
-            <p>用精确名称或通配符把客户端请求的模型映射到实际模型，再按提供商顺序、协议亲和性与会话粘性选择最合适的上游。</p>
-            <div class="tags"><span class="tag">通配符</span><span class="tag">粘性会话</span><span class="tag">路由预览</span></div>
+          <article class="card reveal reveal-d2">
+            <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 18l5.5-5.5 3.5 3.5L20 8"/><circle cx="4" cy="18" r="1.6"/><circle cx="20" cy="8" r="1.6"/><circle cx="9.5" cy="12.5" r="1.4"/></svg></div>
+            <h3 data-i18n="home.features.f3.title">Model routing &amp; failover</h3>
+            <p data-i18n="home.features.f3.desc">Redirect model names, set provider priorities, keep sessions sticky, retry and fail over automatically. Every attempt is written to the request log.</p>
           </article>
-          <article class="feature">
-            <span class="no">04 — RESILIENCE</span>
-            <h3>失败重试，自动切换</h3>
-            <p>遇到超时、限流或 5xx 时按策略重试，并在提供商之间自动切换。调用方只会看到一次正常的响应，而不是一串报错。</p>
-            <div class="tags"><span class="tag">指数重试</span><span class="tag">故障转移</span><span class="tag">尝试记录</span></div>
+          <article class="card reveal">
+            <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="12" r="3.4"/><path d="M11.4 12H21m-3.4 0v3.2M21 12v-3.2"/></svg></div>
+            <h3 data-i18n="home.features.f4.title">Access tokens</h3>
+            <p data-i18n="home.features.f4.desc">Issue tokens for your agents. Plaintext is shown once and only hashes are stored; upstream provider keys are never passed through to callers.</p>
           </article>
-          <article class="feature">
-            <span class="no">05 — OBSERVABILITY</span>
-            <h3>像翻档案一样查请求</h3>
-            <p>每个请求的协议、路由、上游、耗时、Token、费用、尝试记录与隐私命中都写入本地 SQLite。可按关键词和状态筛选，也可一键清空。</p>
-            <div class="tags"><span class="tag">用量统计</span><span class="tag">费用估算</span><span class="tag">隐私日志</span></div>
+          <article class="card reveal reveal-d1">
+            <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.3-5.6"/><path d="M20 4v4h-4"/></svg></div>
+            <h3 data-i18n="home.features.f5.title">Full-auto OTA</h3>
+            <p data-i18n="home.features.f5.desc">A 60-second heartbeat watches GitHub Releases. Updates are verified by size and SHA-256, then installed and relaunched automatically.</p>
           </article>
-          <article class="feature">
-            <span class="no">06 — ACCESS</span>
-            <h3>为每个客户端发一把钥匙</h3>
-            <p>访问令牌只在创建时展示一次明文，之后仅保存哈希。可随时撤销或删除，网关会严格把客户端令牌替换为对应的上游密钥。</p>
-            <div class="tags"><span class="tag">一次性明文</span><span class="tag">有效期</span><span class="tag">独立撤销</span></div>
+          <article class="card reveal reveal-d2">
+            <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="11" rx="1.6"/><path d="M9 20h6m-3-4v4"/></svg></div>
+            <h3 data-i18n="home.features.f6.title">Native macOS</h3>
+            <p data-i18n="home.features.f6.desc">SwiftUI + AppKit with a warm paper, ink and hairline aesthetic. Secrets live in the Keychain; request logs in local SQLite.</p>
           </article>
         </div>
       </div>
     </section>
 
-    <!-- ============================== Privacy ============================== -->
-    <section class="section dark" id="privacy">
+    <!-- ============================ PRIVACY ============================ -->
+    <section class="section section-alt" id="privacy">
       <div class="wrap">
-        <div class="section-head reveal">
-          <div>
-            <span class="eyebrow on-dark">Privacy Gateway</span>
-            <h2>请求离开你的 Mac 之前，<br><em>敏感内容先被看见。</em></h2>
-          </div>
-          <p class="side">隐私检测在本地完成，原文不会发送给我们的服务器。选择脱敏模式时，上游只会看到占位符；响应返回后，JN-Router 再把它们还原成真实内容。</p>
-        </div>
-
-        <div class="privacy-grid">
+        <div class="grid-2" style="align-items:center;gap:var(--sp-5);">
           <div class="reveal">
-            <div class="redact-demo" aria-label="隐私脱敏示意">
-              <div class="redact-head"><span>本地脱敏 · 示例</span><span>REDACT → RESTORE</span></div>
-              <div class="redact-body">
-                <div class="redact-row">
-                  <span class="k">客户端原文</span>
-                  <span class="code-line">请检查这段配置：<br>OPENAI_API_KEY=<span class="hit">sk-proj-demo1234567890</span><br>联系邮箱：<span class="hit">jenico@example.com</span><br>手机：<span class="hit">13800138000</span></span>
-                </div>
-                <div class="redact-arrow">本地扫描与脱敏</div>
-                <div class="redact-row">
-                  <span class="k">抵达上游</span>
-                  <span class="code-line">请检查这段配置：<br>OPENAI_API_KEY=<span class="ph">[[JNR_SECRET_1]]</span><br>联系邮箱：<span class="ph">[[JNR_EMAIL_1]]</span><br>手机：<span class="ph">[[JNR_PHONE_1]]</span></span>
-                </div>
-                <div class="redact-arrow">响应返回 · 本地还原</div>
-                <div class="redact-row">
-                  <span class="k">客户端收到</span>
-                  <span class="code-line"><span class="ok">已为你检查：密钥有效，邮箱与手机号格式正确。</span></span>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <div class="reveal">
-            <div class="mode-list">
-              <div class="mode">
-                <span class="mode-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 5 6v6c0 4.2 2.9 7.6 7 9 4.1-1.4 7-4.8 7-9V6l-7-3Z"/><path d="M12 8v5"/><circle cx="12" cy="16.5" r=".6" fill="currentColor"/></svg></span>
-                <div><h3>提醒 <span class="en">Alert</span></h3><p>检测到敏感内容时只记录命中并放行原文，适合先观察、再收紧策略的团队。</p></div>
-              </div>
-              <div class="mode">
-                <span class="mode-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M6.5 6.5l11 11"/></svg></span>
-                <div><h3>拦截 <span class="en">Block</span></h3><p>请求在离开本机前直接终止，返回符合当前客户端协议的错误信封，并记录命中的规则。</p></div>
-              </div>
-              <div class="mode">
-                <span class="mode-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m16 14 2.5 2.5L22 13"/></svg></span>
-                <div><h3>脱敏与还原 <span class="en">Redact</span></h3><p>用 <code>[[JNR_类型_序号]]</code> 占位符替换敏感片段，响应返回后在本地还原，流式响应同样适用。</p></div>
-              </div>
-            </div>
-            <ul class="check-list">
-              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 4.5 4.5L19 7"/></svg><span>支持 <code>jnqj.net</code> 等域名白名单，内部域名邮箱不会被误伤。</span></li>
-              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 4.5 4.5L19 7"/></svg><span>请求日志只保存占位符与命中类别，不保存敏感明文。</span></li>
-              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 4.5 4.5L19 7"/></svg><span>可自定义正则规则，并为每条规则命名，方便审计与排查。</span></li>
-              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 4.5 4.5L19 7"/></svg><span>请求体预览默认关闭；开启后也会先脱敏再写入本地数据库。</span></li>
+            <p class="eyebrow" data-i18n="home.privacy.eyebrow">Privacy gateway</p>
+            <h2 style="font-size:var(--fs-h2);margin-bottom:var(--sp-2);" data-i18n="home.privacy.title">Sensitive content never leaves alone</h2>
+            <p class="lead" style="color:var(--ink-2);font-size:var(--fs-lead);margin-bottom:var(--sp-3);" data-i18n="home.privacy.lead">Before a request goes upstream, JN-Router inspects it on your device. Detected secrets can be replaced with placeholders that are restored locally when the response comes back.</p>
+            <ul class="feature-list">
+              <li data-i18n="home.privacy.b1">Detection stays on-device — rule-based checks need no model download.</li>
+              <li data-i18n="home.privacy.b2">Redaction placeholders are restored in responses, including streamed SSE and placeholders split across increments.</li>
+              <li data-i18n="home.privacy.b3">Privacy logs record only categories, rule names and placeholders — never plaintext.</li>
             </ul>
+            <p style="margin-top:var(--sp-3);"><a href="docs.html#privacy" style="color:var(--gold-deep);border-bottom:1px solid var(--gold-hairline);font-size:0.9375rem;" data-i18n="home.privacy.cta">Explore the privacy guide</a></p>
+          </div>
+          <div class="reveal reveal-d1">
+            <div class="codeblock">
+              <div class="codebar"><span>POST /v1/chat/completions</span></div>
+              <pre>{
+  "model": "gpt-4o",
+  "messages": [{
+    "role": "user",
+    "content": "My key is [[JNR_SECRET_1]] and my
+     email is [[JNR_EMAIL_1]] — please review."
+  }]
+}</pre>
+            </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- ============================== How it works ============================== -->
+    <!-- ============================ HOW ============================ -->
     <section class="section" id="how">
       <div class="wrap">
-        <div class="section-head reveal">
-          <div>
-            <span class="eyebrow">How it works</span>
-            <h2>三步之后，<em>安静地工作。</em></h2>
-          </div>
-          <p class="side">JN-Router 在登录后才启动本地网关，默认只监听 <code>127.0.0.1:8317</code>。你的现有工具无需改动，只需把 Base URL 指过来。</p>
+        <div class="section-head center reveal">
+          <p class="eyebrow" data-i18n="home.how.eyebrow">How it works</p>
+          <h2 data-i18n="home.how.title">Three steps, one gateway</h2>
         </div>
-
-        <div class="steps reveal">
-          <div class="step">
-            <span class="n">Step 01</span>
-            <h3>安装，并用金牛 ID 登录</h3>
-            <p>下载 macOS 应用并拖入「应用程序」。打开后使用金牛 ID 授权登录或邮箱验证码登录，会话保存在本机钥匙串中。</p>
-            <p class="small">未登录时网关不会启动，也不会接受任何转发请求。</p>
+        <div class="steps">
+          <div class="step reveal">
+            <div class="step-no">01</div>
+            <div>
+              <h3 data-i18n="home.how.s1.title">Sign in</h3>
+              <p data-i18n="home.how.s1.desc">Authorize with your JN ID or an email verification code. The local gateway stays off until you are signed in.</p>
+              <span class="step-tag" data-i18n="home.how.s1.tag">JN ID · Email code</span>
+            </div>
           </div>
-          <div class="step">
-            <span class="n">Step 02</span>
-            <h3>添加提供商与访问令牌</h3>
-            <p>从 OpenAI、Anthropic、Google Gemini、DeepSeek 等模板开始，填入上游密钥并选择模型。密钥只保存到 macOS 钥匙串。然后创建一把访问令牌。</p>
-            <p class="small">提供商密钥永远不会进入配置文件或日志。</p>
+          <div class="step reveal">
+            <div class="step-no">02</div>
+            <div>
+              <h3 data-i18n="home.how.s2.title">Add your providers</h3>
+              <p data-i18n="home.how.s2.desc">Paste your OpenAI, Anthropic or Gemini keys. They are stored in the macOS Keychain and injected per request.</p>
+              <span class="step-tag" data-i18n="home.how.s2.tag">macOS Keychain</span>
+            </div>
           </div>
-          <div class="step">
-            <span class="n">Step 03</span>
-            <h3>把 Base URL 指向本地</h3>
-            <p>在你的客户端里把 API 地址改为本地网关，并填入刚创建的访问令牌。现在，每个请求都会经过隐私检测与模型路由。</p>
-            <div class="codeblock dark-code">
-              <button class="copy" type="button">复制</button>
-              <pre>curl "http://127.0.0.1:8317/v1/chat/completions" \
-  -H "Authorization: Bearer $JN_ROUTER_TOKEN" \
-  -H "Content-Type: application/json" \
-  -d '{"model":"gpt-4.1","messages":[{"role":"user","content":"Hello"}]}'</pre>
+          <div class="step reveal">
+            <div class="step-no">03</div>
+            <div>
+              <h3 data-i18n="home.how.s3.title">Point your agent here</h3>
+              <p data-i18n="home.how.s3.desc">Set your agent's base URL to the local gateway address shown on the Overview page, and let routing, privacy and request records do the rest.</p>
+              <span class="step-tag" data-i18n="home.how.s3.tag" data-port="8317">http://127.0.0.1:{port}</span>
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- ============================== Gallery ============================== -->
-    <section class="section" id="gallery">
+    <!-- ============================ OTA ============================ -->
+    <section class="section section-alt" id="ota">
       <div class="wrap">
-        <div class="section-head reveal">
-          <div>
-            <span class="eyebrow">Inside the app</span>
-            <h2>克制的界面，<em>把重点留给内容。</em></h2>
-          </div>
-          <p class="side">暖白纸感、墨黑文字、陶土橙强调色与衬线标题。每个页面只保留必要的信息与操作，长时间使用也不会疲惫。</p>
+        <div class="section-head center reveal">
+          <p class="eyebrow" data-i18n="home.ota.eyebrow">OTA</p>
+          <h2 data-i18n="home.ota.title">Releases that find their way back to you</h2>
+          <p class="lead" data-i18n="home.ota.lead">JN-Router publishes through GitHub Releases and upgrades itself — no download pages, no manual steps.</p>
         </div>
-
-        <div class="gallery reveal">
-          <figure class="shot">
-            <div class="window">
-              <div class="window-bar"><span class="window-dot r"></span><span class="window-dot y"></span><span class="window-dot g"></span><span class="window-title">隐私保护</span></div>
-              <img src="assets/screenshots/privacy.png" width="1260" height="820" alt="隐私保护页面：检测模式、内置类别、自定义规则与本地脱敏试验台" loading="lazy">
-            </div>
-            <figcaption><strong>隐私保护</strong><span>检测模式 · 自定义正则 · 本地试验台</span></figcaption>
-          </figure>
-          <figure class="shot">
-            <div class="window">
-              <div class="window-bar"><span class="window-dot r"></span><span class="window-dot y"></span><span class="window-dot g"></span><span class="window-title">API 提供商</span></div>
-              <img src="assets/screenshots/providers.png" width="1260" height="820" alt="API 提供商页面：模板、优先级、启用开关与使用统计" loading="lazy">
-            </div>
-            <figcaption><strong>API 提供商</strong><span>模板 · 优先级 · 连接测试</span></figcaption>
-          </figure>
-          <figure class="shot">
-            <div class="window">
-              <div class="window-bar"><span class="window-dot r"></span><span class="window-dot y"></span><span class="window-dot g"></span><span class="window-title">请求记录</span></div>
-              <img src="assets/screenshots/requests.png" width="1260" height="820" alt="请求记录页面：搜索筛选、用量费用、尝试记录与隐私命中" loading="lazy">
-            </div>
-            <figcaption><strong>请求记录</strong><span>路由详情 · Token 费用 · 尝试追踪</span></figcaption>
-          </figure>
-          <figure class="shot">
-            <div class="window">
-              <div class="window-bar"><span class="window-dot r"></span><span class="window-dot y"></span><span class="window-dot g"></span><span class="window-title">模型路由</span></div>
-              <img src="assets/screenshots/routing.png" width="1260" height="820" alt="模型路由页面：故障切换策略、模型重定向规则与路由预览" loading="lazy">
-            </div>
-            <figcaption><strong>模型路由</strong><span>重定向规则 · 路由预览 · 兼容矩阵</span></figcaption>
-          </figure>
+        <div class="grid-3">
+          <article class="card reveal">
+            <div class="num">01</div>
+            <p data-i18n="home.ota.p1">A 60-second heartbeat monitors the latest GitHub release version.</p>
+          </article>
+          <article class="card reveal reveal-d1">
+            <div class="num">02</div>
+            <p data-i18n="home.ota.p2">Every release carries the complete source archive as a backup.</p>
+          </article>
+          <article class="card reveal reveal-d2">
+            <div class="num">03</div>
+            <p data-i18n="home.ota.p3">Size, SHA-256, Bundle ID and version checks run before installation.</p>
+          </article>
         </div>
       </div>
     </section>
 
-    <!-- ============================== OTA ============================== -->
-    <section class="section dark" id="updates">
-      <div class="wrap ota-grid">
-        <div class="reveal">
-          <span class="eyebrow on-dark">OTA · GitHub Releases</span>
-          <h2 style="margin-top:18px;font-size:clamp(32px,3.8vw,50px);letter-spacing:-0.03em;">每一次发布，<br><em style="font-style:italic;font-weight:400;color:var(--accent);">都准时抵达。</em></h2>
-          <p class="lead" style="margin-top:22px;">应用通过 GitHub Releases 检查、下载并校验新版本。每个版本都会同时上传构建产物、OTA 清单与完整源码备份，默认全自动升级。</p>
-          <div class="hero-actions" style="margin-top:30px;">
-            <a class="btn btn-light" href="download.html">下载最新版本</a>
-            <a class="btn btn-outline-light" href="https://github.com/JenicoLHJ/JN-Router/releases" target="_blank" rel="noopener">在 GitHub 查看发布</a>
-          </div>
-        </div>
-
-        <div class="reveal">
-          <div class="ota-flow">
-            <div class="ota-item">
-              <span class="idx">01</span>
-              <div><h3>检查最新清单</h3><p>启动后与每 6 小时读取 <code>releases/latest/download/ota.json</code>，比较版本与构建号。也可随时在应用内手动检查。</p></div>
-              <span class="badge">OTA.JSON</span>
-            </div>
-            <div class="ota-item">
-              <span class="idx">02</span>
-              <div><h3>下载并校验</h3><p>下载更新包后校验文件大小、SHA-256、Bundle ID、版本号与代码签名；任何一项不符都会中止安装。</p></div>
-              <span class="badge">SHA-256</span>
-            </div>
-            <div class="ota-item">
-              <span class="idx">03</span>
-              <div><h3>替换并重新启动</h3><p>等待在途请求结束后，由本地脚本替换应用包并移除隔离属性，随后自动重新打开新版本。</p></div>
-              <span class="badge">RELAUNCH</span>
-            </div>
-            <div class="ota-item">
-              <span class="idx">04</span>
-              <div><h3>源码同步备份</h3><p>每次发布都附带当前提交的源码归档（<code>.tar.gz</code> / <code>.zip</code>）及校验文件，永久保存在 GitHub Releases 中。</p></div>
-              <span class="badge">SOURCE BACKUP</span>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ============================== CTA ============================== -->
-    <section class="cta">
+    <!-- ============================ SHOTS ============================ -->
+    <section class="section" id="shots">
       <div class="wrap">
-        <span class="eyebrow accent">Ready when you are</span>
-        <h2>好的基础设施应当安静地工作，<br><em>只有在你需要时才被看见。</em></h2>
-        <p class="lead">下载 JN-Router，用金牛 ID 或邮箱验证码登录，然后让你的客户端把请求交给本地网关。</p>
-        <div class="cta-actions">
-          <a class="btn btn-primary" href="download.html">下载 macOS 版本</a>
-          <a class="btn btn-ghost" href="docs.html">查看完整文档</a>
+        <div class="section-head center reveal">
+          <p class="eyebrow" data-i18n="home.shots.eyebrow">Interface</p>
+          <h2 data-i18n="home.shots.title">Designed like a paper desk, built like an engine</h2>
+        </div>
+        <div class="shots">
+          <figure class="shot reveal">
+            <div class="shot-bar"><i></i><i></i><i></i></div>
+            <img src="assets/screenshots/overview.png" alt="JN-Router overview" loading="lazy">
+            <figcaption data-i18n="home.shots.s1">Overview — gateway status and today's usage</figcaption>
+          </figure>
+          <figure class="shot reveal reveal-d1">
+            <div class="shot-bar"><i></i><i></i><i></i></div>
+            <img src="assets/screenshots/requests.png" alt="JN-Router request log" loading="lazy">
+            <figcaption data-i18n="home.shots.s2">Requests — live log with upstream attempts</figcaption>
+          </figure>
+          <figure class="shot reveal reveal-d2">
+            <div class="shot-bar"><i></i><i></i><i></i></div>
+            <img src="assets/screenshots/privacy.png" alt="JN-Router privacy bench" loading="lazy">
+            <figcaption data-i18n="home.shots.s3">Privacy — detection and redaction test bench</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================ CTA ============================ -->
+    <section class="section" style="padding-top:0;">
+      <div class="wrap">
+        <div class="cta-band reveal">
+          <h2 data-i18n="home.cta.title">Bring your inferences home</h2>
+          <p data-i18n="home.cta.sub">Download JN-Router, sign in with your JN ID, and let the gateway take it from here.</p>
+          <a class="btn btn-gold btn-lg" href="download.html">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0l-4.5-4.5M12 15l4.5-4.5M4 19h16"/></svg>
+            <span data-i18n="home.cta.btn">Download for macOS</span>
+          </a>
         </div>
       </div>
     </section>
   </main>
 
   <footer class="site-footer">
-    <div class="wrap">
-      <div class="footer-top">
-        <div class="footer-brand">
-          <a class="brand" href="index.html" aria-label="JN-Router 首页">
-            <img src="assets/brand/logo.svg" alt="" width="32" height="32">
-            <span><span class="brand-name">JN-Router</span><span class="brand-sub">Local Gateway</span></span>
-          </a>
-          <p>为 macOS 打造的本地 AI 网关路由器。统一协议、隐私脱敏、模型路由与 GitHub OTA 升级，都收进一个安静的应用里。</p>
-        </div>
-        <div class="footer-col">
-          <h4>产品</h4>
-          <a href="index.html#features">功能特性</a>
-          <a href="index.html#privacy">隐私网关</a>
-          <a href="index.html#updates">OTA 更新</a>
-          <a href="download.html">下载</a>
-        </div>
-        <div class="footer-col">
-          <h4>资源</h4>
-          <a href="docs.html">部署文档</a>
-          <a href="docs.html#api">API 参考</a>
-          <a href="https://github.com/JenicoLHJ/JN-Router/releases" target="_blank" rel="noopener">更新日志</a>
-          <a href="https://github.com/JenicoLHJ/JN-Router" target="_blank" rel="noopener">GitHub 仓库</a>
-        </div>
-        <div class="footer-col">
-          <h4>关于</h4>
-          <a href="privacy.html">隐私政策</a>
-          <a href="terms.html">服务条款</a>
-          <a href="mailto:Jenico@vip.qq.com">联系我们</a>
-          <a href="https://jnqj.net" target="_blank" rel="noopener">金牛论坛</a>
-        </div>
+    <div class="wrap footer-inner">
+      <div class="footer-brand">
+        <img src="assets/brand/logo.svg" alt="" width="27" height="27">
+        <span class="brand-name">JN-Router</span>
       </div>
+      <p style="max-width:58ch;font-size:0.9375rem;color:var(--ink-2);" data-i18n="footer.desc">A local AI gateway for macOS: privacy redaction, unified protocols, model routing and full-auto OTA.</p>
+      <nav class="footer-links" aria-label="Footer">
+        <a href="download.html" data-i18n="nav.download">Download</a>
+        <a href="docs.html" data-i18n="nav.docs">Docs</a>
+        <a href="privacy.html" data-i18n="meta.privacy.title">Privacy Policy</a>
+        <a href="terms.html" data-i18n="meta.terms.title">Terms of Service</a>
+        <a href="https://github.com/JenicoLHJ/JN-Router" target="_blank" rel="noopener" data-i18n="footer.github">GitHub</a>
+      </nav>
       <div class="footer-legal">
-        <p>©️ 金牛论坛®️ 版权所有。 | ©️ JNQJ.net All Right.</p>
-        <p>联系邮箱：<a href="mailto:Jenico@vip.qq.com">Jenico@vip.qq.com</a></p>
-        <p>备案号：<a href="https://beian.miit.gov.cn" target="_blank" rel="noopener">粤ICP备20023262号</a></p>
+        <p data-i18n="footer.legal_line1">©️ 金牛论坛®️ 版权所有。 | ©️ JNQJ.net All Right.</p>
+        <p data-i18n="footer.legal_line2">联系邮箱：Jenico@vip.qq.com</p>
+        <p><a href="https://beian.miit.gov.cn" target="_blank" rel="noopener" data-i18n="footer.legal_line3">备案号：粤ICP备20023262号</a></p>
       </div>
     </div>
   </footer>

@@ -699,18 +699,29 @@ final class AppModel: ObservableObject {
     func scheduleUpdateTimer() {
         updateTimerTask?.cancel()
         guard !isScreenshotMode else { return }
-        let intervalSeconds = UInt64(max(1, config.gateway.updateIntervalHours) * 3600)
         updateTimerTask = Task { [weak self] in
             try? await Task.sleep(nanoseconds: 8_000_000_000)
             guard let self, !Task.isCancelled else { return }
-            if self.session != nil, self.config.gateway.autoUpdate, self.config.gateway.checkUpdatesOnLaunch {
+            if self.config.gateway.autoUpdate, self.config.gateway.checkUpdatesOnLaunch {
                 await self.checkForUpdates()
             }
+            // 心跳监听 GitHub 版本更新状态：默认每 60 秒一次；
+            // 连续失败时指数退避（上限 10 分钟），成功后恢复基础间隔。
+            var consecutiveFailures = 0
             while !Task.isCancelled {
-                try? await Task.sleep(nanoseconds: intervalSeconds * 1_000_000_000)
+                let base = max(10, self.config.gateway.updateHeartbeatSeconds)
+                let delay = consecutiveFailures == 0
+                    ? base
+                    : min(600, base * Int(pow(2.0, Double(min(consecutiveFailures, 6)))))
+                try? await Task.sleep(nanoseconds: UInt64(delay) * 1_000_000_000)
                 guard !Task.isCancelled else { return }
-                if self.session != nil, self.config.gateway.autoUpdate {
+                if self.config.gateway.autoUpdate {
                     await self.checkForUpdates()
+                    if case .failed = self.otaState {
+                        consecutiveFailures += 1
+                    } else {
+                        consecutiveFailures = 0
+                    }
                 }
             }
         }

@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title data-i18n="meta.login.title">Sign in — JN-Router</title>
+  <meta name="description" data-i18n-content="meta.login.desc" content="Sign in to JN-Router with your JN ID or an email verification code.">
+  <meta name="theme-color" content="#FAF9F5">
+  <meta name="robots" content="noindex">
+  <link rel="canonical" href="https://router.jnqj.net/login.html">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/brand/favicon-32.png">
+  <link rel="icon" type="image/svg+xml" href="assets/brand/logo.svg">
+  <link rel="apple-touch-icon" href="assets/brand/apple-touch-icon.png">
+  <script>
+  (function(){try{var s=localStorage.getItem('jn_locale');if(!s)return;var m=String(s).toLowerCase();var map={'zh-cn':'zh-CN','zh':'zh-CN','zh-tw':'zh-TW','zh-hant':'zh-TW','ja':'ja','ko':'ko','es':'es','fr':'fr','de':'de','pt':'pt','ru':'ru','ar':'ar','it':'it','en':'en'};var code=map[m];if(!code){var p=m.split('-')[0];if(p==='zh'){code=(m.indexOf('tw')>-1||m.indexOf('hant')>-1)?'zh-TW':'zh-CN';}else{code=map[p]||null;}}if(code){document.documentElement.lang=code;document.documentElement.dir=code==='ar'?'rtl':'ltr';}}catch(e){}})();
+  </script>
+  <link rel="stylesheet" href="assets/css/site.css">
+  <script src="assets/js/i18n.js" defer></script>
+  <script src="assets/js/site.js" defer></script>
+  <script src="assets/js/auth.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main" data-i18n="nav.skip">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="wrap nav">
+      <a class="brand" href="index.html" data-i18n-aria="nav.home_aria" aria-label="JN-Router home">
+        <img src="assets/brand/logo.svg" alt="" width="34" height="34">
+        <span><span class="brand-name">JN-Router</span><span class="brand-sub" data-i18n="nav.brand_sub">Local AI Gateway</span></span>
+      </a>
+      <nav class="nav-links" id="site-nav" aria-label="Main">
+        <a href="index.html#features" data-i18n="nav.features">Features</a>
+        <a href="index.html#privacy" data-i18n="nav.privacy">Privacy gateway</a>
+        <a href="index.html#how" data-i18n="nav.how">How it works</a>
+        <a href="docs.html" data-i18n="nav.docs">Docs</a>
+        <a href="download.html" data-i18n="nav.download">Download</a>
+      </nav>
+      <div class="nav-actions">
+        <span data-lang-switcher></span>
+        <button class="nav-toggle" type="button" data-i18n-aria="nav.menu" aria-label="Open navigation menu" aria-expanded="false" aria-controls="site-nav">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" class="auth-main">
+    <div class="auth-card reveal in">
+      <img class="auth-logo" src="assets/brand/logo.svg" alt="" width="55" height="55">
+      <h1 data-i18n="login.title">Sign in</h1>
+      <p class="auth-lead" data-i18n="login.lead">Use your JN ID or an email verification code.</p>
+
+      <div class="tabs" role="tablist">
+        <button class="tab" type="button" role="tab" id="tab-jnqj" aria-selected="true" aria-controls="panel-jnqj" data-i18n="login.tab.jnqj">JN ID</button>
+        <button class="tab" type="button" role="tab" id="tab-email" aria-selected="false" aria-controls="panel-email" data-i18n="login.tab.email">Email code</button>
+      </div>
+
+      <div class="tab-panel" id="panel-jnqj" role="tabpanel" aria-labelledby="tab-jnqj">
+        <button class="btn btn-gold btn-block btn-lg" id="btn-jnqj" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="3.4"/><path d="M5 19c1.6-2.8 4-4.2 7-4.2s5.4 1.4 7 4.2"/></svg>
+          <span data-i18n="login.jnqj.btn">Continue with JN ID</span>
+        </button>
+        <p class="field-hint" id="jnqj-note" style="margin-top:var(--sp-2);text-align:center;word-break:break-all;"></p>
+        <p class="form-msg" id="jnqj-msg" role="status"></p>
+      </div>
+
+      <div class="tab-panel" id="panel-email" role="tabpanel" aria-labelledby="tab-email" hidden>
+        <form id="email-form" novalidate>
+          <div class="field">
+            <label for="email-input" data-i18n="login.email.label">Email address</label>
+            <input class="input" id="email-input" type="email" inputmode="email" autocomplete="email" data-i18n-placeholder="login.email.placeholder" placeholder="you@example.com" required>
+          </div>
+          <button class="btn btn-primary btn-block" id="btn-send" type="submit" data-i18n="login.email.send">Send code</button>
+        </form>
+        <form id="code-form" novalidate hidden style="margin-top:var(--sp-3);">
+          <div class="field">
+            <label for="code-input" data-i18n="login.email.code_label">Verification code</label>
+            <input class="input input-code" id="code-input" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]{6}" data-i18n-placeholder="login.email.code_placeholder" placeholder="6-digit code" required>
+            <p class="field-hint" data-i18n="login.email.hint">The code is valid for 10 minutes and can be used once.</p>
+          </div>
+          <div class="field-row">
+            <button class="btn btn-primary" type="submit" id="btn-verify" data-i18n="login.email.verify">Sign in</button>
+            <button class="btn btn-ghost" type="button" id="btn-resend" data-i18n="login.email.resend">Resend in {s}s</button>
+          </div>
+        </form>
+        <p class="form-msg" id="email-msg" role="status"></p>
+      </div>
+
+      <p class="auth-alt" data-i18n-html="login.terms">By continuing you agree to the <a href="terms.html">Terms of Service</a> and <a href="privacy.html">Privacy Policy</a>.</p>
+      <p class="auth-alt" style="margin-top:var(--sp-2);"><a href="index.html" data-i18n="login.back">Back to home</a></p>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <div class="footer-legal" style="border-top:0;padding-top:0;">
+        <p data-i18n="footer.legal_line1">©️ 金牛论坛®️ 版权所有。 | ©️ JNQJ.net All Right.</p>
+        <p data-i18n="footer.legal_line2">联系邮箱：Jenico@vip.qq.com</p>
+        <p><a href="https://beian.miit.gov.cn" target="_blank" rel="noopener" data-i18n="footer.legal_line3">备案号：粤ICP备20023262号</a></p>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

@@ -113,7 +113,7 @@ struct UpdatesView: View {
                         tint: JNTheme.inkSecondary,
                         background: JNTheme.cardMuted,
                         title: "尚未检查更新",
-                        message: "点击「检查更新」查询 GitHub 上的最新发布。默认每 \(model.config.gateway.updateIntervalHours) 小时自动检查一次。"
+                        message: "点击「检查更新」查询 GitHub 上的最新发布。默认以 \(model.config.gateway.updateHeartbeatSeconds) 秒心跳自动检查一次。"
                     ) {
                         Button("检查更新") { Task { await model.checkForUpdates(userInitiated: true) } }
                             .buttonStyle(PrimaryButtonStyle(compact: true))
@@ -284,7 +284,7 @@ struct UpdatesView: View {
                 CardTitle(title: "自动更新设置", subtitle: "默认开启全自动 OTA，发布后无需手动下载", symbol: "gearshape")
                 SettingsToggleRow(
                     title: "自动检查更新",
-                    description: "启动后及每隔 \(model.config.gateway.updateIntervalHours) 小时查询 GitHub Releases 最新版本。",
+                    description: "启动后以 \(model.config.gateway.updateHeartbeatSeconds) 秒心跳持续查询 GitHub Releases 最新版本。",
                     isOn: gatewayBinding(\.autoUpdate)
                 )
                 Rectangle().fill(JNTheme.hairline).frame(height: 1)
@@ -296,7 +296,7 @@ struct UpdatesView: View {
                 Rectangle().fill(JNTheme.hairline).frame(height: 1)
                 SettingsToggleRow(
                     title: "启动时检查更新",
-                    description: "登录成功并启动网关后 8 秒执行一次检查。",
+                    description: "应用启动 8 秒后执行一次检查。",
                     isOn: gatewayBinding(\.checkUpdatesOnLaunch)
                 )
                 Rectangle().fill(JNTheme.hairline).frame(height: 1)
@@ -306,9 +306,18 @@ struct UpdatesView: View {
                         Text("定时检查 GitHub Releases 的间隔").font(JNFont.sans(12)).foregroundStyle(JNTheme.inkSecondary)
                     }
                     Spacer()
-                    Picker("", selection: gatewayBinding(\.updateIntervalHours)) {
-                        ForEach([3, 6, 12, 24, 48], id: \.self) { hours in
-                            Text("每 \(hours) 小时").tag(hours)
+                    Picker("", selection: Binding(
+                        get: { model.config.gateway.updateIntervalSeconds ?? 60 },
+                        set: { seconds in
+                            var updated = model.config
+                            updated.gateway.updateIntervalSeconds = seconds
+                            model.config = updated
+                            model.persistConfig()
+                            model.scheduleUpdateTimer()
+                        }
+                    )) {
+                        ForEach([60, 300, 900, 3600, 21600], id: \.self) { seconds in
+                            Text(UpdatesView.heartbeatLabel(seconds)).tag(seconds)
                         }
                     }
                     .labelsHidden()
@@ -360,6 +369,13 @@ struct UpdatesView: View {
     }
 
     // MARK: Helpers
+
+    static func heartbeatLabel(_ seconds: Int) -> String {
+        if seconds < 60 { return "\(seconds) 秒" }
+        if seconds == 60 { return "60 秒" }
+        if seconds < 3600 { return "每 \(seconds / 60) 分钟" }
+        return "每 \(seconds / 3600) 小时"
+    }
 
     private func gatewayBinding<T>(_ keyPath: WritableKeyPath<GatewaySettings, T>) -> Binding<T> {
         Binding(

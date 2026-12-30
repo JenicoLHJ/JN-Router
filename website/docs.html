@@ -1,349 +1,199 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>部署文档 — JN-Router</title>
-  <meta name="description" content="JN-Router 部署与使用文档：安装登录、提供商配置、访问令牌、API 参考、协议兼容矩阵、模型路由、隐私脱敏与 GitHub OTA 更新。">
-  <meta name="theme-color" content="#FAF9F6">
+  <title data-i18n="meta.docs.title">Documentation — JN-Router</title>
+  <meta name="description" data-i18n-content="meta.docs.desc" content="Quick start, privacy gateway, protocol endpoints, OTA releases and FAQ for JN-Router.">
+  <meta name="theme-color" content="#FAF9F5">
   <link rel="canonical" href="https://router.jnqj.net/docs.html">
+  <meta property="og:type" content="website">
+  <meta property="og:title" data-i18n-content="meta.docs.title" content="Documentation — JN-Router">
+  <meta property="og:description" data-i18n-content="meta.docs.desc" content="Quick start, privacy gateway, protocol endpoints, OTA releases and FAQ for JN-Router.">
+  <meta property="og:url" content="https://router.jnqj.net/docs.html">
+  <meta property="og:image" content="https://router.jnqj.net/assets/brand/appicon-512.png">
   <link rel="icon" type="image/png" sizes="32x32" href="assets/brand/favicon-32.png">
+  <link rel="icon" type="image/svg+xml" href="assets/brand/logo.svg">
   <link rel="apple-touch-icon" href="assets/brand/apple-touch-icon.png">
+  <script>
+  (function(){try{var s=localStorage.getItem('jn_locale');if(!s)return;var m=String(s).toLowerCase();var map={'zh-cn':'zh-CN','zh':'zh-CN','zh-tw':'zh-TW','zh-hant':'zh-TW','ja':'ja','ko':'ko','es':'es','fr':'fr','de':'de','pt':'pt','ru':'ru','ar':'ar','it':'it','en':'en'};var code=map[m];if(!code){var p=m.split('-')[0];if(p==='zh'){code=(m.indexOf('tw')>-1||m.indexOf('hant')>-1)?'zh-TW':'zh-CN';}else{code=map[p]||null;}}if(code){document.documentElement.lang=code;document.documentElement.dir=code==='ar'?'rtl':'ltr';}}catch(e){}})();
+  </script>
   <link rel="stylesheet" href="assets/css/site.css">
+  <script src="assets/js/i18n.js" defer></script>
   <script src="assets/js/site.js" defer></script>
 </head>
 <body>
-  <a class="skip-link" href="#main">跳到主要内容</a>
+  <a class="skip-link" href="#main" data-i18n="nav.skip">Skip to main content</a>
 
   <header class="site-header">
     <div class="wrap nav">
-      <a class="brand" href="index.html" aria-label="JN-Router 首页">
-        <img src="assets/brand/logo.svg" alt="" width="32" height="32">
-        <span><span class="brand-name">JN-Router</span><span class="brand-sub">Local Gateway</span></span>
+      <a class="brand" href="index.html" data-i18n-aria="nav.home_aria" aria-label="JN-Router home">
+        <img src="assets/brand/logo.svg" alt="" width="34" height="34">
+        <span><span class="brand-name">JN-Router</span><span class="brand-sub" data-i18n="nav.brand_sub">Local AI Gateway</span></span>
       </a>
-      <nav class="nav-links" aria-label="主导航">
-        <a href="index.html#features">功能特性</a>
-        <a href="index.html#privacy">隐私网关</a>
-        <a href="index.html#how">工作方式</a>
-        <a href="docs.html" aria-current="page">文档</a>
-        <a href="download.html">下载</a>
+      <nav class="nav-links" id="site-nav" aria-label="Main">
+        <a href="index.html#features" data-i18n="nav.features">Features</a>
+        <a href="index.html#privacy" data-i18n="nav.privacy">Privacy gateway</a>
+        <a href="index.html#how" data-i18n="nav.how">How it works</a>
+        <a href="docs.html" aria-current="page" data-i18n="nav.docs">Docs</a>
+        <a href="download.html" data-i18n="nav.download">Download</a>
       </nav>
       <div class="nav-actions">
-        <a class="btn btn-primary btn-sm" href="download.html">下载 macOS 版</a>
-        <button class="nav-toggle" type="button" aria-label="打开导航菜单" aria-expanded="false" aria-controls="site-nav">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        <span data-lang-switcher></span>
+        <a class="btn btn-primary btn-sm" id="nav-auth-link" href="login.html" data-i18n="nav.login">Sign in</a>
+        <button class="nav-toggle" type="button" data-i18n-aria="nav.menu" aria-label="Open navigation menu" aria-expanded="false" aria-controls="site-nav">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
         </button>
       </div>
     </div>
   </header>
 
   <main id="main">
-    <section class="page-hero">
+    <section class="section">
       <div class="wrap">
-        <span class="eyebrow accent">Documentation</span>
-        <h1>把请求，<em>交给本地网关。</em></h1>
-        <p class="lead">从第一次登录到第一笔成功转发的请求，这份文档会带你完成全部配置，并说明协议兼容、隐私占位符与 OTA 更新的行为细节。</p>
+        <div class="section-head reveal">
+          <p class="eyebrow" data-i18n="docs.title">Documentation</p>
+          <h1 style="font-size:var(--fs-h2);" data-i18n="docs.title">Documentation</h1>
+          <p class="lead" data-i18n="docs.lead">Everything you need to run JN-Router on your Mac.</p>
+          <p style="display:flex;gap:var(--sp-2);flex-wrap:wrap;margin-top:var(--sp-3);">
+            <a class="badge gold" href="#qs" data-i18n="docs.toc.qs">Quick start</a>
+            <a class="badge" href="#privacy" data-i18n="docs.toc.privacy">Privacy gateway</a>
+            <a class="badge" href="#proto" data-i18n="docs.toc.proto">Protocols &amp; endpoints</a>
+            <a class="badge" href="#ota" data-i18n="docs.toc.ota">OTA &amp; releases</a>
+            <a class="badge" href="#faq" data-i18n="docs.toc.faq">FAQ</a>
+          </p>
+        </div>
+
+        <article id="qs" style="margin-bottom:var(--sp-6);">
+          <h2 style="font-size:var(--fs-h2);margin-bottom:var(--sp-4);" data-i18n="docs.qs.title">Quick start</h2>
+          <div class="steps" style="margin-bottom:var(--sp-4);">
+            <div class="step">
+              <div class="step-no">01</div>
+              <div>
+                <h3 data-i18n="docs.qs.s1.title">Install and sign in</h3>
+                <p data-i18n="docs.qs.s1.desc">Download the .dmg, drag the app to Applications, then sign in with your JN ID or an email verification code.</p>
+              </div>
+            </div>
+            <div class="step">
+              <div class="step-no">02</div>
+              <div>
+                <h3 data-i18n="docs.qs.s2.title">Add an API provider</h3>
+                <p data-i18n="docs.qs.s2.desc">Open Providers, paste your OpenAI, Anthropic or Gemini API key, and pick a default model. Keys are stored in the macOS Keychain.</p>
+              </div>
+            </div>
+            <div class="step">
+              <div class="step-no">03</div>
+              <div>
+                <h3 data-i18n="docs.qs.s3.title">Point your agent at the gateway</h3>
+                <p data-i18n="docs.qs.s3.desc">Set your agent or SDK base URL to the local gateway address shown on the Overview page. Example:</p>
+              </div>
+            </div>
+          </div>
+          <div class="codeblock">
+            <div class="codebar"><span data-i18n="docs.qs.code_label">curl example</span><button class="copy" type="button" data-i18n="common.copy">Copy</button></div>
+            <pre>curl http://127.0.0.1:8317/v1/chat/completions \
+  -H "Authorization: Bearer jnr_your_access_token" \
+  -H "Content-Type: application/json" \
+  -d '{"model": "gpt-4o", "messages": [{"role": "user", "content": "Hello"}]}'</pre>
+          </div>
+        </article>
+
+        <article id="privacy" style="margin-bottom:var(--sp-6);">
+          <h2 style="font-size:var(--fs-h2);margin-bottom:var(--sp-2);" data-i18n="docs.privacy.title">Privacy gateway</h2>
+          <p class="lead" style="color:var(--ink-2);font-size:var(--fs-lead);margin-bottom:var(--sp-4);max-width:70ch;" data-i18n="docs.privacy.desc">Three policies decide what happens when sensitive content is detected: keys and tokens, PEM secrets, emails, phone numbers, national IDs and custom regex patterns.</p>
+          <div class="grid-3">
+            <article class="card">
+              <span class="badge gold" style="margin-bottom:var(--sp-2);">WARN</span>
+              <p data-i18n="docs.privacy.m1">Warn — flag the request in the log and let it through.</p>
+            </article>
+            <article class="card">
+              <span class="badge err" style="margin-bottom:var(--sp-2);">BLOCK</span>
+              <p data-i18n="docs.privacy.m2">Block — reject the request locally before it leaves your Mac.</p>
+            </article>
+            <article class="card">
+              <span class="badge ok" style="margin-bottom:var(--sp-2);">REDACT</span>
+              <p data-i18n="docs.privacy.m3">Redact — replace detected values with placeholders and restore them locally in the response.</p>
+            </article>
+          </div>
+        </article>
+
+        <article id="proto" style="margin-bottom:var(--sp-6);">
+          <h2 style="font-size:var(--fs-h2);margin-bottom:var(--sp-2);" data-i18n="docs.proto.title">Protocols &amp; endpoints</h2>
+          <p class="lead" style="color:var(--ink-2);font-size:var(--fs-lead);margin-bottom:var(--sp-4);max-width:70ch;" data-i18n="docs.proto.desc">The local gateway exposes four protocols from a single port, translating requests, responses and streaming between them.</p>
+          <div class="table-scroll">
+            <table class="ref">
+              <thead>
+                <tr>
+                  <th data-i18n="docs.proto.th_endpoint">Endpoint</th>
+                  <th data-i18n="docs.proto.th_protocol">Protocol</th>
+                  <th data-i18n="docs.proto.th_desc">Description</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td><code>/v1/chat/completions</code></td><td>OpenAI Chat</td><td data-i18n="docs.proto.d1">Chat completions — the classic OpenAI chat interface.</td></tr>
+                <tr><td><code>/v1/responses</code></td><td>OpenAI Responses</td><td data-i18n="docs.proto.d2">OpenAI Responses API — stateful agent requests.</td></tr>
+                <tr><td><code>/v1/messages</code></td><td>Anthropic Messages</td><td data-i18n="docs.proto.d3">Anthropic Messages API — Claude-style conversations.</td></tr>
+                <tr><td><code>/v1beta/models/{model}:generateContent</code></td><td>Google Gemini</td><td data-i18n="docs.proto.d4">Google Gemini generateContent.</td></tr>
+                <tr><td><code>/v1/models</code></td><td>OpenAI</td><td data-i18n="docs.proto.d5">List available models through the gateway.</td></tr>
+                <tr><td><code>/health</code></td><td>—</td><td data-i18n="docs.proto.d6">Gateway health check.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </article>
+
+        <article id="ota" style="margin-bottom:var(--sp-6);">
+          <h2 style="font-size:var(--fs-h2);margin-bottom:var(--sp-2);" data-i18n="docs.ota.title">OTA &amp; releases</h2>
+          <p class="lead" style="color:var(--ink-2);font-size:var(--fs-lead);margin-bottom:var(--sp-3);max-width:70ch;" data-i18n="docs.ota.desc">Every version is built and published by GitHub Actions: app bundle, checksums, the ota.json manifest and the full source archive. The app's 60-second heartbeat reads the manifest, verifies size and SHA-256, then replaces and relaunches itself.</p>
+          <p><a href="https://github.com/JenicoLHJ/JN-Router/releases/latest" target="_blank" rel="noopener" style="color:var(--gold-deep);border-bottom:1px solid var(--gold-hairline);font-size:0.9375rem;" data-i18n="docs.ota.link">Browse releases on GitHub</a></p>
+        </article>
+
+        <article id="faq">
+          <h2 style="font-size:var(--fs-h2);margin-bottom:var(--sp-3);" data-i18n="docs.faq.title">FAQ</h2>
+          <div class="faq">
+            <details class="faq-item">
+              <summary data-i18n="docs.faq.q1">Do my API keys leave my Mac?</summary>
+              <div class="faq-a" data-i18n="docs.faq.a1">No. Provider keys live in the macOS Keychain and are injected per request; calls go directly from your machine to the provider. JN-Router adds no branding headers upstream.</div>
+            </details>
+            <details class="faq-item">
+              <summary data-i18n="docs.faq.q2">What happens when privacy redaction triggers?</summary>
+              <div class="faq-a" data-i18n="docs.faq.a2">Detected values are replaced with placeholders like [[JNR_EMAIL_1]] before the request leaves. When the response arrives, placeholders are restored locally — including streamed responses and placeholders split across SSE increments.</div>
+            </details>
+            <details class="faq-item">
+              <summary data-i18n="docs.faq.q3">How do I update JN-Router?</summary>
+              <div class="faq-a" data-i18n="docs.faq.a3">Automatically. A 60-second heartbeat watches GitHub Releases; new versions are downloaded, verified and installed without manual steps.</div>
+            </details>
+            <details class="faq-item">
+              <summary data-i18n="docs.faq.q4">Which systems are supported?</summary>
+              <div class="faq-a" data-i18n="docs.faq.a4">macOS 13.4 or later, as a universal binary for Apple Silicon and Intel.</div>
+            </details>
+            <details class="faq-item">
+              <summary data-i18n="docs.faq.q5">Is JN-Router open source?</summary>
+              <div class="faq-a" data-i18n="docs.faq.a5">Yes — Apache-2.0 licensed on GitHub, with a source archive attached to every release.</div>
+            </details>
+          </div>
+        </article>
       </div>
     </section>
-
-    <div class="wrap docs-layout">
-      <aside class="docs-toc" aria-label="文档目录">
-        <h4>目录</h4>
-        <a href="#quickstart">快速开始</a>
-        <a href="#account">登录与账户</a>
-        <a href="#providers">添加提供商</a>
-        <a href="#tokens">访问令牌</a>
-        <div class="group">
-          <h4>API 参考</h4>
-          <a href="#api">网关端点</a>
-          <a href="#examples">调用示例</a>
-          <a href="#matrix">协议兼容矩阵</a>
-          <a href="#errors">错误格式</a>
-        </div>
-        <div class="group">
-          <h4>进阶</h4>
-          <a href="#routing">路由与故障切换</a>
-          <a href="#privacy">隐私引擎</a>
-          <a href="#updates">OTA 与发布</a>
-          <a href="#faq">常见问题</a>
-        </div>
-      </aside>
-
-      <article class="article">
-        <section id="quickstart">
-          <span class="eyebrow">01 · Quick start</span>
-          <h2 style="margin-top:14px;">快速开始</h2>
-          <p>JN-Router 是一个运行在 macOS 上的本地网关。它接收来自你本机开发工具的请求，完成隐私检测与模型路由后，再转发给你配置的上游 AI 提供商。</p>
-          <ol>
-            <li>从<a href="download.html">下载页面</a>获取最新版本，打开磁盘映像并把 <strong>JN-Router.app</strong> 拖入「应用程序」文件夹。</li>
-            <li>打开应用，使用<strong>金牛 ID 授权登录</strong>，或通过<strong>邮箱验证码</strong>登录。未登录状态下网关不会启动。</li>
-            <li>进入「API 提供商」，从模板开始添加 DeepSeek、OpenAI、Anthropic、Google Gemini 等上游，填入密钥并测试连接。</li>
-            <li>进入「隐私保护」，确认检测模式（建议从「提醒」开始，熟悉后切换到「脱敏」）。</li>
-            <li>进入「访问令牌」，创建一把令牌并立即复制明文。客户端之后使用这把令牌访问本地网关。</li>
-          </ol>
-          <div class="callout"><strong>默认监听地址：</strong><code>http://127.0.0.1:8317</code>。应用只绑定本地回环地址，不接受来自局域网的连接；若默认端口被占用，会自动尝试后续端口并在界面中提示。</div>
-        </section>
-
-        <section id="account">
-          <span class="eyebrow">02 · Account</span>
-          <h2 style="margin-top:14px;">登录与账户</h2>
-          <p>JN-Router 要求登录后才能使用网关与本地控制台。认证服务由 <code>router.jnqj.net</code> 提供，但你的上游 API 密钥、访问令牌与请求内容始终只保存在本机。</p>
-          <h3>金牛 ID 授权登录</h3>
-          <p>应用采用 OAuth 2.0 授权码流程，并附加 PKCE（S256）保护：点击「使用金牛 ID 登录」后，应用会在 <code>http://127.0.0.1:10008/callback</code> 启动一次性本地回调监听，并打开金牛 ID 授权页。授权完成后，由服务端用授权码与客户端密钥交换令牌并签发 JN-Router 会话；客户端密钥不会下发到应用。</p>
-          <h3>邮箱验证码登录</h3>
-          <p>输入邮箱后会收到 6 位数字验证码，10 分钟内有效。同一邮箱 60 秒内只能发送一次，并受每小时次数限制；验证码最多尝试 5 次，验证成功后立即失效。首次验证会自动创建账户。</p>
-          <p>登录会话保存在 macOS 钥匙串中，有效期 30 天。启动时应用会向认证服务确认会话状态：网络暂时不可用时，未过期的缓存会话仍可离线使用；服务端明确返回失效时会清除本地会话并要求重新登录。</p>
-        </section>
-
-        <section id="providers">
-          <span class="eyebrow">03 · Providers</span>
-          <h2 style="margin-top:14px;">添加 API 提供商</h2>
-          <p>在「API 提供商」页面点击「添加提供商」，选择模板或自定义配置。提供商支持 OpenAI Chat、Anthropic Messages、Google Gemini 与 OpenAI Responses 四种上游协议。</p>
-          <ul>
-            <li><strong>Base URL：</strong> OpenAI 兼容服务通常以 <code>/v1</code> 结尾；Anthropic 与 Gemini 可直接填写官方地址，应用会自动拼接正确路径。</li>
-            <li><strong>API 密钥：</strong> 仅写入 macOS 钥匙串，页面默认以圆点遮蔽，可点击眼睛按钮临时查看。</li>
-            <li><strong>模型列表：</strong> 支持精确名称与通配符，例如 <code>gpt-4.1*</code>、<code>claude-*</code>。列表决定哪些请求会路由到该提供商。</li>
-            <li><strong>优先级：</strong> 列表顺序即路由优先级，可以使用上移 / 下移调整。同协议提供商始终优先于需要协议转换的提供商。</li>
-            <li><strong>连接测试：</strong> 使用当前密钥请求上游模型列表；测试通过后可以把发现的模型一键追加到模型列表。</li>
-          </ul>
-          <div class="callout"><strong>关于密钥安全：</strong> JN-Router 不会把调用方的访问令牌透传给上游。转发前，网关会把客户端凭据彻底替换为对应提供商的密钥；上游请求中也不会包含任何 JN-Router 品牌标识请求头。</div>
-        </section>
-
-        <section id="tokens">
-          <span class="eyebrow">04 · Access tokens</span>
-          <h2 style="margin-top:14px;">访问令牌</h2>
-          <p>访问令牌用于客户端调用本地网关。创建时可以设置有效期；明文只在创建时显示一次，之后本地只保存哈希与用于展示的前缀。你可以随时撤销令牌（立即失效但保留历史统计）或删除记录。</p>
-          <p>在客户端中，把访问令牌放在 <code>Authorization: Bearer …</code>、<code>x-api-key</code>（Anthropic）或 <code>x-goog-api-key</code>（Gemini）请求头中。本地认证模式与对应协议保持一致。</p>
-        </section>
-
-        <section id="api">
-          <span class="eyebrow">05 · API reference</span>
-          <h2 style="margin-top:14px;">网关端点</h2>
-          <p>所有端点位于本地网关根地址下，默认是 <code>http://127.0.0.1:8317</code>。请求与响应格式与各官方协议保持一致，方便直接接入现有 SDK。</p>
-          <div class="table-wrap">
-            <table>
-              <thead><tr><th>方法</th><th>路径</th><th>协议</th><th>说明</th></tr></thead>
-              <tbody>
-                <tr><td><code>GET</code></td><td><code>/health</code></td><td>公共</td><td>健康检查，返回服务名称、版本、运行时长与网关地址。</td></tr>
-                <tr><td><code>GET</code></td><td><code>/v1/models</code></td><td>OpenAI</td><td>返回当前启用的提供商所支持的模型列表。</td></tr>
-                <tr><td><code>POST</code></td><td><code>/v1/chat/completions</code></td><td>OpenAI Chat</td><td>Chat Completions，支持流式 SSE 与工具调用。</td></tr>
-                <tr><td><code>POST</code></td><td><code>/v1/responses</code></td><td>OpenAI Responses</td><td>Responses API，支持流式输出；仅 Responses 上游可原样透传。</td></tr>
-                <tr><td><code>POST</code></td><td><code>/v1/messages</code></td><td>Anthropic Messages</td><td>Anthropic Messages API，支持流式与工具调用事件。</td></tr>
-                <tr><td><code>POST</code></td><td><code>/v1beta/models/{model}:generateContent</code></td><td>Google Gemini</td><td>Gemini 非流式生成。</td></tr>
-                <tr><td><code>POST</code></td><td><code>/v1beta/models/{model}:streamGenerateContent</code></td><td>Google Gemini</td><td>Gemini 流式生成（<code>?alt=sse</code>）。</td></tr>
-              </tbody>
-            </table>
-          </div>
-        </section>
-
-        <section id="examples">
-          <span class="eyebrow">06 · Examples</span>
-          <h2 style="margin-top:14px;">调用示例</h2>
-          <p>先在「访问令牌」页面创建一把令牌，并把它放入环境变量。下面示例中的模型名可以是提供商的真实模型，也可以是在「模型路由」中配置的重定向名称。</p>
-
-          <h3>OpenAI Chat Completions</h3>
-          <div class="codeblock">
-            <button class="copy" type="button">复制</button>
-            <pre>curl "http://127.0.0.1:8317/v1/chat/completions" \
-  -H "Authorization: Bearer $JN_ROUTER_TOKEN" \
-  -H "Content-Type: application/json" \
-  -d '{
-    "model": "gpt-4.1",
-    "messages": [{"role": "user", "content": "用三句话介绍本地网关的好处"}],
-    "stream": true
-  }'</pre>
-          </div>
-
-          <h3>Anthropic Messages</h3>
-          <div class="codeblock">
-            <button class="copy" type="button">复制</button>
-            <pre>curl "http://127.0.0.1:8317/v1/messages" \
-  -H "x-api-key: $JN_ROUTER_TOKEN" \
-  -H "anthropic-version: 2023-06-01" \
-  -H "Content-Type: application/json" \
-  -d '{
-    "model": "claude-sonnet-4-5",
-    "max_tokens": 512,
-    "messages": [{"role": "user", "content": "Hello from JN-Router"}]
-  }'</pre>
-          </div>
-
-          <h3>OpenAI Responses</h3>
-          <div class="codeblock">
-            <button class="copy" type="button">复制</button>
-            <pre>curl "http://127.0.0.1:8317/v1/responses" \
-  -H "Authorization: Bearer $JN_ROUTER_TOKEN" \
-  -H "Content-Type: application/json" \
-  -d '{
-    "model": "gpt-4.1",
-    "input": "总结一下今天的会议要点",
-    "stream": false
-  }'</pre>
-          </div>
-
-          <h3>Google Gemini</h3>
-          <div class="codeblock">
-            <button class="copy" type="button">复制</button>
-            <pre>curl "http://127.0.0.1:8317/v1beta/models/gemini-2.5-flash:generateContent" \
-  -H "x-goog-api-key: $JN_ROUTER_TOKEN" \
-  -H "Content-Type: application/json" \
-  -d '{
-    "contents": [{"role": "user", "parts": [{"text": "Explain model routing in one paragraph."}]}]
-  }'</pre>
-          </div>
-        </section>
-
-        <section id="matrix">
-          <span class="eyebrow">07 · Compatibility</span>
-          <h2 style="margin-top:14px;">协议兼容矩阵</h2>
-          <p>客户端协议与上游协议一致时，请求与响应原样透传（含流式 SSE）。不一致时，网关会自动进行协议转换：OpenAI Chat 是通用目标协议，Responses 上游只支持同协议透传。</p>
-          <div class="table-wrap">
-            <table>
-              <thead><tr><th>客户端 ↓ / 上游 →</th><th>OpenAI Chat</th><th>Anthropic</th><th>Gemini</th><th>OpenAI Responses</th></tr></thead>
-              <tbody>
-                <tr><td><strong>OpenAI Chat</strong></td><td>原样透传</td><td>自动转换</td><td>自动转换</td><td>不支持</td></tr>
-                <tr><td><strong>Anthropic Messages</strong></td><td>自动转换</td><td>原样透传</td><td>不支持</td><td>不支持</td></tr>
-                <tr><td><strong>Google Gemini</strong></td><td>自动转换</td><td>不支持</td><td>原样透传</td><td>不支持</td></tr>
-                <tr><td><strong>OpenAI Responses</strong></td><td>自动转换</td><td>不支持</td><td>不支持</td><td>原样透传</td></tr>
-              </tbody>
-            </table>
-          </div>
-          <p>使用「模型路由」页面底部的兼容矩阵可以随时核对当前版本支持情况。若某个提供商不支持请求的协议，它会被自动跳过；如果所有候选提供商都被跳过，网关返回 <code>503</code> 与 <code>no_provider</code> 错误码。</p>
-        </section>
-
-        <section id="errors">
-          <span class="eyebrow">08 · Errors</span>
-          <h2 style="margin-top:14px;">错误格式</h2>
-          <p>网关会按调用方使用的客户端协议返回对应的错误信封，方便 SDK 直接解析：</p>
-          <ul>
-            <li><strong>OpenAI / Responses：</strong><code>{"error":{"message":"…","type":"…","code":"…"}}</code></li>
-            <li><strong>Anthropic：</strong><code>{"type":"error","error":{"type":"…","message":"…"}}</code></li>
-            <li><strong>Gemini：</strong><code>{"error":{"code":451,"message":"…","status":"…","details":[]}}</code></li>
-          </ul>
-          <div class="table-wrap">
-            <table>
-              <thead><tr><th>状态码</th><th>说明</th></tr></thead>
-              <tbody>
-                <tr><td><code>400</code></td><td>请求体不是合法 JSON，或缺少必要字段。</td></tr>
-                <tr><td><code>401</code></td><td>缺少访问令牌、令牌无效、已过期或已撤销。</td></tr>
-                <tr><td><code>403</code></td><td>请求方法不被允许或访问已被策略拒绝。</td></tr>
-                <tr><td><code>404</code></td><td>未知的接口路径。</td></tr>
-                <tr><td><code>405</code></td><td>仅支持 POST 的端点收到了其他方法。</td></tr>
-                <tr><td><code>451</code></td><td>请求命中隐私规则并处于「拦截」模式（<code>code: privacy_blocked</code>）。</td></tr>
-                <tr><td><code>502</code></td><td>上游返回错误、超时，或上游认证失败（<code>401/403</code> 会被映射为 502）。</td></tr>
-                <tr><td><code>503</code></td><td>没有可用提供商匹配模型与协议（<code>code: no_provider</code>）。</td></tr>
-              </tbody>
-            </table>
-          </div>
-        </section>
-
-        <section id="routing">
-          <span class="eyebrow">09 · Routing</span>
-          <h2 style="margin-top:14px;">模型路由与故障切换</h2>
-          <h3>模型重定向</h3>
-          <p>「模型路由」页面允许你创建「源模型 → 目标模型」规则，支持通配符（例如 <code>claude-3-5-*</code>）。启用后的规则会先于提供商匹配生效，响应中返回的模型名仍会尊重客户端请求的模型名称。</p>
-          <h3>候选提供商排序</h3>
-          <ol>
-            <li>筛选启用的、模型列表匹配且协议兼容的提供商。</li>
-            <li>与客户端同协议的提供商优先；同类中按列表顺序排列。</li>
-            <li>启用会话粘性后，同一会话（<code>x-jn-session</code>、<code>x-session-id</code> 或 <code>x-conversation-id</code> 请求头）会优先复用上次成功的提供商。</li>
-          </ol>
-          <h3>重试与切换</h3>
-          <p>每个提供商默认尝试 1 次，可在「模型路由」中调整重试次数。超时、限流（429）与 5xx（500 / 502 / 503 / 504 / 529 等）会被视为可重试错误；失败后自动切换到下一个候选提供商。关闭「失败自动切换」后，只会尝试首个候选提供商。每次尝试都会记录在请求详情中，便于排查。</p>
-        </section>
-
-        <section id="privacy">
-          <span class="eyebrow">10 · Privacy</span>
-          <h2 style="margin-top:14px;">隐私引擎</h2>
-          <p>隐私检测在本地执行。请求 JSON 中的字符串字段会被逐层扫描，命中结果可以只提醒、直接拦截或以占位符脱敏。</p>
-          <div class="table-wrap">
-            <table>
-              <thead><tr><th>类别</th><th>占位符</th><th>检测内容</th></tr></thead>
-              <tbody>
-                <tr><td>密钥与令牌</td><td><code>[[JNR_SECRET_n]]</code></td><td>OpenAI、Anthropic、GitHub、AWS、Google 等常见密钥格式</td></tr>
-                <tr><td>私钥与证书</td><td><code>[[JNR_PRIVATE_KEY_n]]</code></td><td>PEM 私钥块</td></tr>
-                <tr><td>邮箱地址</td><td><code>[[JNR_EMAIL_n]]</code></td><td>标准邮箱地址（支持域名白名单）</td></tr>
-                <tr><td>手机号码</td><td><code>[[JNR_PHONE_n]]</code></td><td>中国大陆 11 位手机号码</td></tr>
-                <tr><td>身份证号</td><td><code>[[JNR_ID_CARD_n]]</code></td><td>18 位居民身份证号码（含校验位验证）</td></tr>
-                <tr><td>自定义规则</td><td><code>[[JNR_CUSTOM_n]]</code></td><td>你提供的正则表达式</td></tr>
-              </tbody>
-            </table>
-          </div>
-          <p>脱敏模式会为每类敏感内容分配稳定占位符（例如 <code>[[JNR_EMAIL_1]]</code>），同一段文本内重复出现的内容会复用同一个占位符。上游响应中的占位符会在本地被还原为原始内容，非流式与流式 SSE 均支持；当占位符被模型拆散在多个流式增量中时，网关会在协议文本增量层重新拼接并还原。</p>
-          <ul>
-            <li><strong>域名白名单：</strong> 白名单中的域名邮箱不会被脱敏（例如 <code>jnqj.net</code>）。</li>
-            <li><strong>响应还原：</strong> 可在隐私设置中关闭，关闭后在原始响应中保留占位符。</li>
-            <li><strong>本地脱敏试验台：</strong> 应用内提供输入框，可以直接查看当前规则对一段文本的检测、拦截与脱敏结果。</li>
-            <li><strong>请求日志：</strong> 仅记录命中类别、规则名与占位符，不记录敏感明文；请求体预览默认关闭。</li>
-          </ul>
-        </section>
-
-        <section id="updates">
-          <span class="eyebrow">11 · Updates</span>
-          <h2 style="margin-top:14px;">OTA 与发布</h2>
-          <p>JN-Router 通过 GitHub Releases 实现全自动升级。每次发布由 GitHub Actions 完成构建、自测、打包与上传，包括应用包（<code>.zip</code> / <code>.dmg</code>）、OTA 清单 <code>ota.json</code>、校验文件以及当前提交的完整源码归档。</p>
-          <ol>
-            <li><strong>检查：</strong> 应用启动后自动检查一次，之后按设置的时间间隔（默认每 6 小时）请求 <code>https://github.com/JenicoLHJ/JN-Router/releases/latest/download/ota.json</code>；若失败会回退到 GitHub Releases API。</li>
-            <li><strong>校验：</strong> 下载更新包后依次校验文件大小、SHA-256、应用 Bundle ID、版本号与代码签名。</li>
-            <li><strong>安装：</strong> 等待在途请求结束（最多 90 秒）后，由本地脚本替换应用包、移除隔离属性并重新启动。</li>
-          </ol>
-          <div class="callout warm"><strong>关于代码签名：</strong> 当前版本使用 ad-hoc 签名，未经过 Apple 开发者 ID 公证。首次从网络下载后若系统提示无法验证开发者，请在「访达」中右键点击 JN-Router.app 并选择「打开」，或执行 <code>xattr -dr com.apple.quarantine /Applications/JN-Router.app</code>。自动更新流程会移除新版本的隔离属性。</div>
-        </section>
-
-        <section id="faq">
-          <span class="eyebrow">12 · FAQ</span>
-          <h2 style="margin-top:14px;">常见问题</h2>
-          <h3>为什么登录后才能使用网关？</h3>
-          <p>JN-Router 的账户体系与认证服务用于确认使用者身份与设备会话。未登录时应用不会启动本地网关，也不会读取或转发任何请求。</p>
-          <h3>我的 API 密钥会被上传到云端吗？</h3>
-          <p>不会。提供商密钥保存在 macOS 钥匙串中，只用于你配置的上游请求。认证服务仅处理登录会话，不接触你的上游密钥与请求内容。</p>
-          <h3>为什么我的 OpenAI 客户端可以调用 Claude 模型？</h3>
-          <p>这是协议转换与模型路由共同作用的结果：客户端按 OpenAI Chat 协议请求某个模型名，JN-Router 可以把模型重定向到 Claude，并把请求翻译为 Anthropic Messages 协议；响应再翻译回 OpenAI 格式。需要在「API 提供商」中添加 Anthropic 上游并启用模型匹配。</p>
-          <h3>更新提示「应用正在 macOS 隔离位置运行」怎么办？</h3>
-          <p>这通常表示应用直接从磁盘映像或下载目录运行（App Translocation）。请先把 JN-Router.app 拖入「应用程序」文件夹再重新打开，之后即可正常全自动升级。</p>
-          <h3>请求日志保存在哪里？如何清空？</h3>
-          <p>配置、日志数据库与更新缓存位于 <code>~/Library/Application Support/JN-Router/</code>。可在「设置」中打开数据目录、清理过期日志或清空全部记录。</p>
-        </section>
-      </article>
-    </div>
   </main>
 
   <footer class="site-footer">
-    <div class="wrap">
-      <div class="footer-top">
-        <div class="footer-brand">
-          <a class="brand" href="index.html" aria-label="JN-Router 首页">
-            <img src="assets/brand/logo.svg" alt="" width="32" height="32">
-            <span><span class="brand-name">JN-Router</span><span class="brand-sub">Local Gateway</span></span>
-          </a>
-          <p>为 macOS 打造的本地 AI 网关路由器。统一协议、隐私脱敏、模型路由与 GitHub OTA 升级，都收进一个安静的应用里。</p>
-        </div>
-        <div class="footer-col">
-          <h4>产品</h4>
-          <a href="index.html#features">功能特性</a>
-          <a href="index.html#privacy">隐私网关</a>
-          <a href="index.html#updates">OTA 更新</a>
-          <a href="download.html">下载</a>
-        </div>
-        <div class="footer-col">
-          <h4>资源</h4>
-          <a href="docs.html">部署文档</a>
-          <a href="docs.html#api">API 参考</a>
-          <a href="https://github.com/JenicoLHJ/JN-Router/releases" target="_blank" rel="noopener">更新日志</a>
-          <a href="https://github.com/JenicoLHJ/JN-Router" target="_blank" rel="noopener">GitHub 仓库</a>
-        </div>
-        <div class="footer-col">
-          <h4>关于</h4>
-          <a href="privacy.html">隐私政策</a>
-          <a href="terms.html">服务条款</a>
-          <a href="mailto:Jenico@vip.qq.com">联系我们</a>
-          <a href="https://jnqj.net" target="_blank" rel="noopener">金牛论坛</a>
-        </div>
+    <div class="wrap footer-inner">
+      <div class="footer-brand">
+        <img src="assets/brand/logo.svg" alt="" width="27" height="27">
+        <span class="brand-name">JN-Router</span>
       </div>
+      <p style="max-width:58ch;font-size:0.9375rem;color:var(--ink-2);" data-i18n="footer.desc">A local AI gateway for macOS: privacy redaction, unified protocols, model routing and full-auto OTA.</p>
+      <nav class="footer-links" aria-label="Footer">
+        <a href="download.html" data-i18n="nav.download">Download</a>
+        <a href="docs.html" data-i18n="nav.docs">Docs</a>
+        <a href="privacy.html" data-i18n="meta.privacy.title">Privacy Policy</a>
+        <a href="terms.html" data-i18n="meta.terms.title">Terms of Service</a>
+        <a href="https://github.com/JenicoLHJ/JN-Router" target="_blank" rel="noopener" data-i18n="footer.github">GitHub</a>
+      </nav>
       <div class="footer-legal">
-        <p>©️ 金牛论坛®️ 版权所有。 | ©️ JNQJ.net All Right.</p>
-        <p>联系邮箱：<a href="mailto:Jenico@vip.qq.com">Jenico@vip.qq.com</a></p>
-        <p>备案号：<a href="https://beian.miit.gov.cn" target="_blank" rel="noopener">粤ICP备20023262号</a></p>
+        <p data-i18n="footer.legal_line1">©️ 金牛论坛®️ 版权所有。 | ©️ JNQJ.net All Right.</p>
+        <p data-i18n="footer.legal_line2">联系邮箱：Jenico@vip.qq.com</p>
+        <p><a href="https://beian.miit.gov.cn" target="_blank" rel="noopener" data-i18n="footer.legal_line3">备案号：粤ICP备20023262号</a></p>
       </div>
     </div>
   </footer>

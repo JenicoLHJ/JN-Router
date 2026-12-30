@@ -61,3 +61,10 @@ CREATE TABLE IF NOT EXISTS auth_events (
     KEY idx_events_bucket (bucket_key, action, created_at),
     KEY idx_events_created_at (created_at)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS version_cache (
+    cache_key VARCHAR(64) NOT NULL COMMENT '心跳缓存键，例如 latest_release',
+    payload MEDIUMTEXT NOT NULL COMMENT 'GitHub 最新 Release 的 ota.json 快照',
+    updated_at DATETIME NOT NULL,
+    PRIMARY KEY (cache_key)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;

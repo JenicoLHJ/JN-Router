@@ -3,8 +3,8 @@ import Foundation
 // MARK: - Version
 
 public enum JNVersion {
-    public static let current = "1.0.0"
-    public static let build = "100"
+    public static let current = "1.0.1"
+    public static let build = "101"
     public static let appName = "JN-Router"
     public static let bundleIdentifier = "net.jnqj.router"
     public static let website = "https://router.jnqj.net"
@@ -397,6 +397,7 @@ public struct GatewaySettings: Codable, Equatable, Sendable {
     public var autoInstallUpdate: Bool
     public var checkUpdatesOnLaunch: Bool
     public var updateIntervalHours: Int
+    public var updateIntervalSeconds: Int?
     public var logRetentionDays: Int
     public var appearance: String
 
@@ -414,6 +415,7 @@ public struct GatewaySettings: Codable, Equatable, Sendable {
         autoInstallUpdate: Bool = true,
         checkUpdatesOnLaunch: Bool = true,
         updateIntervalHours: Int = 6,
+        updateIntervalSeconds: Int? = 60,
         logRetentionDays: Int = 30,
         appearance: String = "light"
     ) {
@@ -430,8 +432,15 @@ public struct GatewaySettings: Codable, Equatable, Sendable {
         self.autoInstallUpdate = autoInstallUpdate
         self.checkUpdatesOnLaunch = checkUpdatesOnLaunch
         self.updateIntervalHours = updateIntervalHours
+        self.updateIntervalSeconds = updateIntervalSeconds
         self.logRetentionDays = logRetentionDays
         self.appearance = appearance
+    }
+
+    /// OTA 心跳间隔（秒）。产品规格默认 60 秒；旧配置缺少该字段时同样回落到 60 秒心跳。
+    public var updateHeartbeatSeconds: Int {
+        guard let seconds = updateIntervalSeconds else { return 60 }
+        return max(10, seconds)
     }
 }
 

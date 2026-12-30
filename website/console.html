@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title data-i18n="meta.console.title">Console — JN-Router</title>
+  <meta name="description" data-i18n-content="meta.console.desc" content="Your JN-Router console: account, OTA heartbeat monitor and quick links.">
+  <meta name="theme-color" content="#FAF9F5">
+  <meta name="robots" content="noindex">
+  <link rel="canonical" href="https://router.jnqj.net/console.html">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/brand/favicon-32.png">
+  <link rel="icon" type="image/svg+xml" href="assets/brand/logo.svg">
+  <link rel="apple-touch-icon" href="assets/brand/apple-touch-icon.png">
+  <script>
+  (function(){try{var s=localStorage.getItem('jn_locale');if(!s)return;var m=String(s).toLowerCase();var map={'zh-cn':'zh-CN','zh':'zh-CN','zh-tw':'zh-TW','zh-hant':'zh-TW','ja':'ja','ko':'ko','es':'es','fr':'fr','de':'de','pt':'pt','ru':'ru','ar':'ar','it':'it','en':'en'};var code=map[m];if(!code){var p=m.split('-')[0];if(p==='zh'){code=(m.indexOf('tw')>-1||m.indexOf('hant')>-1)?'zh-TW':'zh-CN';}else{code=map[p]||null;}}if(code){document.documentElement.lang=code;document.documentElement.dir=code==='ar'?'rtl':'ltr';}}catch(e){}})();
+  </script>
+  <link rel="stylesheet" href="assets/css/site.css">
+  <script src="assets/js/i18n.js" defer></script>
+  <script src="assets/js/site.js" defer></script>
+  <script src="assets/js/auth.js" defer></script>
+</head>
+<body data-auth-required="1">
+  <a class="skip-link" href="#main" data-i18n="nav.skip">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="wrap nav">
+      <a class="brand" href="index.html" data-i18n-aria="nav.home_aria" aria-label="JN-Router home">
+        <img src="assets/brand/logo.svg" alt="" width="34" height="34">
+        <span><span class="brand-name">JN-Router</span><span class="brand-sub" data-i18n="nav.brand_sub">Local AI Gateway</span></span>
+      </a>
+      <nav class="nav-links" id="site-nav" aria-label="Main">
+        <a href="index.html#features" data-i18n="nav.features">Features</a>
+        <a href="index.html#privacy" data-i18n="nav.privacy">Privacy gateway</a>
+        <a href="index.html#how" data-i18n="nav.how">How it works</a>
+        <a href="docs.html" data-i18n="nav.docs">Docs</a>
+        <a href="download.html" data-i18n="nav.download">Download</a>
+      </nav>
+      <div class="nav-actions">
+        <span data-lang-switcher></span>
+        <a class="btn btn-ghost btn-sm" id="nav-auth-link" href="console.html" aria-current="page" data-i18n="nav.console">Console</a>
+        <button class="nav-toggle" type="button" data-i18n-aria="nav.menu" aria-label="Open navigation menu" aria-expanded="false" aria-controls="site-nav">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="section">
+      <div class="wrap">
+        <div class="section-head reveal in" style="margin-bottom:var(--sp-4);">
+          <p class="eyebrow" data-i18n="console.title">Console</p>
+          <h1 style="font-size:var(--fs-h2);" id="console-welcome" data-i18n="console.welcome" data-name="Friend">Welcome, Friend</h1>
+          <p class="lead" data-i18n="console.lead">Your account and the live OTA heartbeat monitor.</p>
+        </div>
+
+        <div class="console-grid">
+          <div class="console-card reveal in">
+            <h2 data-i18n="console.ota">OTA heartbeat</h2>
+            <p class="sub" data-i18n="console.ota.sub">The server checks GitHub Releases every 60 seconds and caches the latest version.</p>
+            <div class="heartbeat">
+              <div class="ring" role="timer" aria-live="off">
+                <svg viewBox="0 0 120 120" aria-hidden="true">
+                  <circle class="track" cx="60" cy="60" r="52"/>
+                  <circle class="progress" id="hb-ring" cx="60" cy="60" r="52" stroke-dasharray="326.73" stroke-dashoffset="0"/>
+                </svg>
+                <div class="ring-center">
+                  <div>
+                    <div class="big" id="hb-count">60</div>
+                    <div class="small">s</div>
+                  </div>
+                </div>
+              </div>
+              <div style="display:grid;gap:var(--sp-2);min-width:230px;flex:1;">
+                <span class="status-dot monitoring" id="hb-status"><i></i><span id="hb-status-text" data-i18n="console.ota.monitoring">Heartbeat monitoring</span></span>
+                <dl class="kv">
+                  <dt data-i18n="console.ota.latest">Latest version</dt><dd id="hb-version">—</dd>
+                  <dt data-i18n="console.ota.published">Published</dt><dd id="hb-published">—</dd>
+                  <dt data-i18n="console.ota.last">Last check</dt><dd id="hb-last">—</dd>
+                </dl>
+                <p class="field-hint" id="hb-next"></p>
+                <div style="display:flex;gap:var(--sp-2);align-items:center;flex-wrap:wrap;">
+                  <button class="btn btn-ghost btn-sm" id="hb-check" type="button" data-i18n="console.ota.check_now">Check now</button>
+                  <span class="field-hint" data-i18n="console.ota.source">Source: GitHub Releases</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div style="display:grid;gap:var(--sp-3);">
+            <div class="console-card reveal in reveal-d1">
+              <h2 data-i18n="console.account">Account</h2>
+              <dl class="kv" style="margin-top:var(--sp-2);">
+                <dt data-i18n="console.account.provider">Sign-in method</dt><dd id="acc-provider">—</dd>
+                <dt data-i18n="console.account.email">Email</dt><dd id="acc-email">—</dd>
+                <dt data-i18n="console.account.verified">Verified</dt><dd id="acc-verified">—</dd>
+                <dt data-i18n="console.session">Session expires</dt><dd id="acc-session">—</dd>
+                <dt data-i18n="console.app_version">App version</dt><dd class="mono">1.0.1 (101)</dd>
+              </dl>
+              <button class="btn btn-ghost btn-sm" id="btn-logout" type="button" style="margin-top:var(--sp-3);" data-i18n="console.logout">Sign out</button>
+            </div>
+            <div class="console-card reveal in reveal-d2">
+              <h2 data-i18n="console.quick">Quick links</h2>
+              <nav style="display:grid;gap:var(--sp-2);margin-top:var(--sp-2);font-size:0.9375rem;">
+                <a href="download.html" style="color:var(--gold-deep);border-bottom:1px solid var(--gold-hairline);width:fit-content;" data-i18n="console.quick.download">Download page</a>
+                <a href="docs.html" style="color:var(--gold-deep);border-bottom:1px solid var(--gold-hairline);width:fit-content;" data-i18n="console.quick.docs">Documentation</a>
+                <a href="https://github.com/JenicoLHJ/JN-Router" target="_blank" rel="noopener" style="color:var(--gold-deep);border-bottom:1px solid var(--gold-hairline);width:fit-content;" data-i18n="console.quick.github">GitHub repository</a>
+              </nav>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <div class="footer-brand">
+        <img src="assets/brand/logo.svg" alt="" width="27" height="27">
+        <span class="brand-name">JN-Router</span>
+      </div>
+      <nav class="footer-links" aria-label="Footer">
+        <a href="download.html" data-i18n="nav.download">Download</a>
+        <a href="docs.html" data-i18n="nav.docs">Docs</a>
+        <a href="privacy.html" data-i18n="meta.privacy.title">Privacy Policy</a>
+        <a href="terms.html" data-i18n="meta.terms.title">Terms of Service</a>
+        <a href="https://github.com/JenicoLHJ/JN-Router" target="_blank" rel="noopener" data-i18n="footer.github">GitHub</a>
+      </nav>
+      <div class="footer-legal">
+        <p data-i18n="footer.legal_line1">©️ 金牛论坛®️ 版权所有。 | ©️ JNQJ.net All Right.</p>
+        <p data-i18n="footer.legal_line2">联系邮箱：Jenico@vip.qq.com</p>
+        <p><a href="https://beian.miit.gov.cn" target="_blank" rel="noopener" data-i18n="footer.legal_line3">备案号：粤ICP备20023262号</a></p>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
